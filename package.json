@@ -4,7 +4,8 @@
   "scripts": {
     "test": "python scripts/check_site.py",
     "build:cloudflare": "python scripts/build_cloudflare.py",
-    "deploy:cloudflare": "npm test && npm run build:cloudflare && wrangler deploy"
+    "deploy:cloudflare": "npm test && npm run build:cloudflare && npm run release:cloudflare --",
+    "release:cloudflare": "node scripts/release_cloudflare.mjs"
   },
   "devDependencies": {
     "wrangler": "4.172.1"

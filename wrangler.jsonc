@@ -1,9 +1,13 @@
 {
   "name": "prometheus",
+  "account_id": "3bcc90ad337ad14c0da3d1e733ffecec",
   "main": "cloudflare/worker.mjs",
   "compatibility_date": "2026-12-09",
   "workers_dev": true,
   "preview_urls": false,
+  "version_metadata": {
+    "binding": "VERSION_METADATA"
+  },
   "assets": {
     "directory": ".wrangler/prometheus-site",
     "binding": "ASSETS",
