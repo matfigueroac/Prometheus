@@ -46,3 +46,7 @@ test('metadata search remains usable without the optional word index', () => {
 test('generated search data stays within half the original 278 KB budget', () => {
   assert.ok(Buffer.byteLength(source) < 139000);
 });
+
+test('temporary verification: failed tests block production deployment', () => {
+  assert.fail('Intentional failure to verify that Cloudflare deploy is skipped');
+});
