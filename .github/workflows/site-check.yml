@@ -28,6 +28,12 @@ jobs:
       - name: Verify generated search catalog
         run: python3 scripts/build_search.py --check
 
+      - name: Check search coverage, ranking and size
+        run: node --test scripts/search.test.cjs
+
+      - name: Verify reciprocal dossier links
+        run: python3 scripts/build_connections.py --check
+
       - name: Check local links and section anchors
         run: python3 scripts/check_links.py
 

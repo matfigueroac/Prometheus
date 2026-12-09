@@ -1,0 +1,122 @@
+.field-feature {
+  display: grid;
+  grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: center;
+  border-block: 1px solid var(--line-strong);
+  padding: clamp(1.25rem, 3vw, 3rem) 0;
+  margin: 1.5rem 0;
+}
+.field-copy h2 {
+  margin: .4rem 0 .7rem;
+  max-width: 16em;
+  font: 500 clamp(1.8rem, 3.2vw, 3.6rem)/1.04 var(--display);
+  letter-spacing: -.035em;
+}
+.field-copy p { margin: 0; color: var(--soft); max-width: 42ch; }
+.field-copy .field-credit, .atlas-route header small {
+  color: var(--accent);
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.field-action, .field-more, .trail-jump {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  min-height: 44px;
+}
+.field-action {
+  margin: 1rem .75rem 0 0;
+  padding: .4rem .85rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 4px;
+  font-weight: 650;
+}
+.field-more, .trail-jump { font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.field-plate { display: block; background: #181715; color: #e5dfd4; border-radius: 4px; overflow: hidden; }
+.field-plate img { display: block; width: 100%; height: auto; }
+.field-plate > span {
+  display: flex;
+  gap: .75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: .7rem 1rem;
+  font: .75rem/1.4 var(--mono);
+}
+.field-plate b { white-space: nowrap; }
+.evidence-atlas { margin: 1rem 0 2rem; }
+.atlas-route {
+  display: grid;
+  grid-template-columns: minmax(13rem, .9fr) minmax(0, 2fr);
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: center;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line-strong);
+}
+.atlas-route h3 { margin: .25rem 0; font: 500 clamp(1.4rem, 2vw, 2rem)/1.15 var(--display); }
+.atlas-route header p { max-width: 48ch; color: var(--soft); font-size: .94rem; line-height: 1.4; margin: 0; }
+.atlas-route ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.atlas-route li { position: relative; display: grid; }
+.atlas-route li + li::before {
+  content: "→";
+  position: absolute;
+  width: 1.4rem;
+  left: -1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--accent);
+}
+.atlas-route li a {
+  display: grid;
+  position: relative;
+  align-content: center;
+  padding: .85rem 1.4rem .85rem .85rem;
+  min-height: 5.6rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+}
+.atlas-route li a:is(:hover,:focus-visible) { border-color: var(--accent); background: var(--panel-2); }
+.atlas-route li small { color: var(--muted); font-size: .78rem; }
+.atlas-route li strong { font-size: 1rem; line-height: 1.3; }
+.atlas-route li span { position: absolute; top: .4rem; right: .4rem; color: var(--accent); }
+.atlas-route:target { background: var(--panel-2); }
+.plate-key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.plate-key a {
+  display: grid;
+  align-content: center;
+  min-height: 3.75rem;
+  padding: .65rem;
+  border-top: 2px solid var(--accent);
+  background: var(--panel-2);
+  text-decoration: none;
+}
+.plate-key a small { color: var(--muted); }
+.plate-key a strong { color: var(--text); font-size: .95rem; }
+.plate-key a:is(:hover,:focus-visible) strong { text-decoration: underline; }
+:is(.atlas-route, .evidence-atlas, .field-feature, .reader-route) a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 850px) {
+  .atlas-route, .field-feature { grid-template-columns: 1fr; }
+  .field-feature { gap: 1rem; }
+}
+@media (max-width: 580px) {
+  .plate-key { grid-template-columns: 1fr; }
+  .atlas-route ol { grid-template-columns: 1fr; gap: 1.2rem; }
+  .atlas-route li a { min-height: 3.8rem; }
+  .atlas-route li + li::before { content: "↓"; left: 1rem; top: -1.2rem; line-height: 1.2rem; transform: none; }
+  .field-plate > span { font-size: .68rem; padding-inline: .6rem; }
+}

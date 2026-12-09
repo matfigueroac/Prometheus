@@ -17,16 +17,26 @@ function initLegacyRoutes() {
   if (target?.hasAttribute('data-legacy-map')) window.location.replace('x-files.html' + url.hash);
 }
 
+function readPreference(key) {
+  try { return localStorage.getItem(key); }
+  catch { return null; }
+}
+
+function savePreference(key, value) {
+  try { localStorage.setItem(key, value); }
+  catch { /* Private storage may be unavailable. Keep the current page usable. */ }
+}
+
 function initTheme() {
-  const stored = localStorage.getItem('xfiles-theme');
+  const stored = readPreference('xfiles-theme');
   const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  applyTheme(stored || preferred);
+  applyTheme(['dark', 'light'].includes(stored) ? stored : preferred);
 
   themeToggles.forEach((button) => {
     button.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      localStorage.setItem('xfiles-theme', next);
+      savePreference('xfiles-theme', next);
     });
   });
 }
@@ -121,10 +131,10 @@ function initReadingMode() {
     button.textContent = enabled ? 'Exit reading mode' : 'Reading mode';
     button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
   };
-  apply(localStorage.getItem(key) === '1');
+  apply(readPreference(key) === '1');
   button.addEventListener('click', () => {
     const next = !document.body.classList.contains('reading-mode');
-    localStorage.setItem(key, next ? '1' : '0');
+    savePreference(key, next ? '1' : '0');
     apply(next);
   });
 }
@@ -162,19 +172,6 @@ function initCommandPalette() {
   });
 }
 
-function initReadingProgress() {
-  const bar = document.getElementById('reading-progress-bar');
-  if (!bar) return;
-  const update = () => {
-    const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100));
-    bar.style.width = `${pct}%`;
-  };
-  update();
-  document.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-}
-
 function initHeadingAnchors() {
   document.querySelectorAll('.note-body h2[id], .note-body h3[id], .note-body h4[id]').forEach((heading) => {
     if (heading.querySelector('.heading-anchor')) return;
@@ -198,8 +195,16 @@ function initDossierNavigation() {
     mobileLink: mobileLinks.get(link.hash),
   })).filter(({ heading }) => heading);
   const outlineTitle = outline.querySelector('h2');
+  const bar = document.getElementById('reading-progress-bar');
+  if (bar) {
+    bar.style.transformOrigin = 'left';
+    bar.style.transform = 'scaleX(0)';
+    bar.style.width = '100%';
+  }
   let current;
   let anchorOffset;
+  let scrollable;
+  let needsMeasure = true;
   let frame = 0;
 
   const setCurrent = (section) => {
@@ -221,17 +226,24 @@ function initDossierNavigation() {
 
   const updateCurrent = () => {
     frame = 0;
-    const atEnd = window.scrollY + root.clientHeight >= root.scrollHeight - 2;
-    const section = atEnd ? sections.at(-1) : sections.findLast(({ heading }) =>
-      heading.getBoundingClientRect().top <= anchorOffset + 4
-    );
+    const y = window.scrollY;
+    // Read layout only after the document changes, not on each scroll event.
+    if (needsMeasure) {
+      needsMeasure = false;
+      anchorOffset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      scrollable = Math.max(1, root.scrollHeight - root.clientHeight);
+      for (const section of sections) section.top = section.heading.getBoundingClientRect().top + y;
+    }
+    const section = y >= scrollable - 2 ? sections.at(-1)
+      : sections.findLast(({ top }) => top <= y + anchorOffset + 4);
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / scrollable))})`;
     setCurrent(section ?? sections[0]);
   };
   const scheduleUpdate = () => {
     if (!frame) frame = requestAnimationFrame(updateCurrent);
   };
-  const measureOffset = () => {
-    anchorOffset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const invalidateLayout = () => {
+    needsMeasure = true;
     scheduleUpdate();
   };
   const revealFragment = () => {
@@ -240,7 +252,7 @@ function initDossierNavigation() {
     for (let details = target.closest('details'); details; details = details.parentElement?.closest('details')) {
       details.open = true;
     }
-    scheduleUpdate();
+    invalidateLayout();
   };
 
   mobileOutline?.addEventListener('click', (event) => {
@@ -251,15 +263,17 @@ function initDossierNavigation() {
   });
 
   revealFragment();
-  measureOffset();
+  scheduleUpdate();
   window.addEventListener('hashchange', revealFragment);
-  window.addEventListener('resize', measureOffset);
+  window.addEventListener('resize', invalidateLayout);
+  document.addEventListener('toggle', invalidateLayout, true);
+  document.getElementById('reading-mode-toggle')?.addEventListener('click', invalidateLayout);
+  if ('ResizeObserver' in window) new ResizeObserver(invalidateLayout).observe(document.body);
   document.addEventListener('scroll', scheduleUpdate, { passive: true });
 }
 
 initMobileNavigation();
 initReadingMode();
 initCommandPalette();
-initReadingProgress();
 initHeadingAnchors();
 initDossierNavigation();
