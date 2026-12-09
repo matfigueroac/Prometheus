@@ -63,15 +63,12 @@ async function observedHomepageVersion() {
   return response?.headers.get(versionHeader);
 }
 
-async function verifyProduction(version, requireVersionHeader, drillCandidate = false) {
+async function verifyProduction(version, requireVersionHeader) {
   const attempts = 6;
-  const requiredChecks = drillCandidate
-    ? [...checks, { path: '/__prometheus_rollback_verification__.html', marker: 'Intentional smoke test' }]
-    : checks;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
       if (activeVersion() !== version) throw new Error(`Cloudflare is not routing 100% to ${version} yet.`);
-      await Promise.all(requiredChecks.map(async ({ path, marker }) => {
+      await Promise.all(checks.map(async ({ path, marker }) => {
         const result = await requestProduction(path);
         const content = await result.text();
         if (result.status !== 200 || !content.includes(marker)) {
@@ -101,7 +98,7 @@ async function release() {
   try {
     wrangler(['versions', 'deploy', `${candidate}@100%`, '--yes']);
     wrangler(['triggers', 'deploy']);
-    await verifyProduction(candidate, true, true);
+    await verifyProduction(candidate, true);
   } catch (releaseError) {
     const current = activeVersion();
     if (current === previous) throw releaseError;
