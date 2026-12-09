@@ -34,6 +34,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate-static-site
     runs-on: ubuntu-latest
+    concurrency:
+      group: prometheus-cloudflare-production
+      queue: max
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -48,8 +51,7 @@ jobs:
         run: npm ci
       - name: Package public files
         run: npm run build:cloudflare
-      - name: Deploy Prometheus to Cloudflare
-        run: npm exec -- wrangler deploy
+      - name: Deploy and verify Prometheus in production
+        run: npm run release:cloudflare
         env:
-          CLOUDFLARE_ACCOUNT_ID: 3bcc90ad337ad14c0da3d1e733ffecec
           CLOUDFLARE_API_TOKEN: ${{ secrets.PROMETHEUS_CLOUDFLARE_API_TOKEN }}
