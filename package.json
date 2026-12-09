@@ -1,0 +1,12 @@
+{
+  "name": "prometheus-archive",
+  "private": true,
+  "scripts": {
+    "test": "python scripts/check_site.py",
+    "build:cloudflare": "python scripts/build_cloudflare.py",
+    "deploy:cloudflare": "npm test && npm run build:cloudflare && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}
