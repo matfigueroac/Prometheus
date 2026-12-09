@@ -31,7 +31,7 @@ jobs:
         run: npm test
 
   deploy-cloudflare:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/verify-prometheus-rollback'
     needs: validate-static-site
     runs-on: ubuntu-latest
     concurrency:
