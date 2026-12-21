@@ -9,6 +9,7 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "search.html"
+HOME = ROOT / "index.html"
 CORPUS = ROOT / "assets" / "search-text.js"
 
 
@@ -25,6 +26,16 @@ def word_index(entries):
         for word in sorted(set(words)):
             postings.setdefault(word, []).append(index)
     return dict(sorted(postings.items()))
+
+
+def version_assets(markup, assets):
+    for asset in assets:
+        path = ROOT / "assets" / asset
+        version = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
+        markup, count = re.subn(rf'assets/{re.escape(asset)}\?v=[a-f0-9]+', f'assets/{asset}?v={version}', markup)
+        if count != 1:
+            raise SystemExit(f"Expected one reference to {asset}")
+    return markup
 
 
 def build(check):
@@ -48,13 +59,16 @@ def build(check):
     updated, count = re.subn(r'<ul id="search-fallback">.*?</ul>', lambda _: fallback, updated, flags=re.S)
     if count != 1:
         raise SystemExit("Expected one fallback list in search.html")
-    for asset in ("search.css", "search-engine.js", "search.js"):
-        path = ROOT / "assets" / asset
-        version = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:10]
-        updated, count = re.subn(rf'assets/{re.escape(asset)}\?v=[a-f0-9]+', f'assets/{asset}?v={version}', updated)
-        if count != 1:
-            raise SystemExit(f"Expected one reference to {asset}")
-    for path, content in ((CORPUS, data), (PAGE, updated)):
+    updated = version_assets(updated, ("search.css", "search-engine.js", "search.js"))
+    # The home page only needs enough metadata to suggest direct links.
+    quick = [{k: item[k] for k in ("title", "url", "thumbnail", "group", "kind", "tags")} for item in catalog]
+    quick_data = compact(quick).replace("<", "\\u003c")
+    home, count = re.subn(r'(<script id="quick-data" type="application/json">).*?</script>',
+                          lambda m: m[1] + quick_data + "</script>", HOME.read_text(encoding="utf-8"), flags=re.S)
+    if count != 1:
+        raise SystemExit("Expected one quick search catalog in index.html")
+    home = version_assets(home, ("search-engine.js", "home.js"))
+    for path, content in ((CORPUS, data), (PAGE, updated), (HOME, home)):
         if path.exists() and path.read_text(encoding="utf-8") == content:
             continue
         if check:

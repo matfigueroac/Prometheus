@@ -15,6 +15,15 @@ const items = catalog.map(engine.prepare).sort((a, b) => a.title.localeCompare(b
 const lookup = engine.createLookup(postings);
 const search = (value, index = lookup) => engine.rank(items, engine.words(value), index);
 
+test('home suggestions match the catalog and rank direct dossier titles first', () => {
+  const data = read('index.html').match(/<script id="quick-data"[^>]*>(.*?)<\/script>/s)[1];
+  const quick = JSON.parse(data).map((item, id) => engine.prepare({ ...item, summary: '' }, id));
+  assert.deepEqual(quick.map(item => item.url), catalog.map(item => item.url));
+  assert.ok(Buffer.byteLength(data) < 20000);
+  assert.equal(engine.rank(quick, engine.words('VIKING unseenwordzz')).length, 0);
+  assert.equal(engine.rank(quick, engine.words('Water MÁRS'))[0].url, 'ancient-water-on-mars-and-climate-loss.html');
+});
+
 test('word index preserves all archive words and their document IDs', () => {
   const expected = new Map();
   for (const [id, entry] of entries.entries()) {
@@ -45,4 +54,28 @@ test('metadata search remains usable without the optional word index', () => {
 
 test('generated search data stays within half the original 278 KB budget', () => {
   assert.ok(Buffer.byteLength(source) < 139000);
+});
+
+test('recent dossiers match the catalog dates and link to distinct articles', () => {
+  const cards = [...read('latest.html').matchAll(/<a class="library-card" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  const dates = catalog.map(item => Date.parse(item.updated)).sort((a, b) => b - a);
+  assert.equal(cards.length, Math.min(12, catalog.length));
+  assert.equal(new Set(cards.map(card => card[1])).size, cards.length);
+  for (const [i, [, url, card]] of cards.entries()) {
+    const item = catalog.find(entry => entry.url === url);
+    assert.ok(item, url);
+    assert.equal(Date.parse(item.updated), dates[i], url);
+    assert.ok(card.includes('<span>' + item.updated + '</span>'), url);
+    assert.ok(read(url).includes('Updated: ' + item.updated + '</span>'), url);
+  }
+});
+
+test('source-specific terms find the dossier that explains them', () => {
+  for (const [term, url] of [
+    ['sputtering', 'ancient-water-on-mars-and-climate-loss.html'],
+    ['26-P-0344', 'aaro-uap-workshop-2025.html'],
+    ['9780375703768', 'house-of-leaves-labyrinth-uncanny-architecture.html'],
+  ]) {
+    assert.equal(search(term)[0]?.url, url, term);
+  }
 });

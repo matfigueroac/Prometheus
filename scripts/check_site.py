@@ -26,6 +26,8 @@ def main():
             raise SystemExit(f"{name}: missing {', '.join(missing)}")
 
     commands = (
+        (sys.executable, "scripts/build_trails.py", "--check"),
+        (sys.executable, "scripts/build_evidence.py", "--check"),
         (sys.executable, "scripts/build_search.py", "--check"),
         ("node", "--test", "scripts/search.test.cjs"),
         (sys.executable, "scripts/build_connections.py", "--check"),

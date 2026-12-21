@@ -4,8 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Latest notes · X Files</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
 </head>
 <body data-view="latest">
 
@@ -28,11 +35,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -53,100 +60,100 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Latest notes</li></ol></nav>
 <header class="library-simple-header"><h1>Latest notes</h1><p>The twelve most recently updated dossiers, grouped by month.</p></header>
 <section class="library-section" aria-label="Recently updated dossiers">
-  <h2 class="month-heading">June 2026</h2><div class="library-grid"><a class="library-card" href="x-files-dossier-method.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/x-files-dossier-method-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<h2 class="month-heading">December 2026</h2><div class="library-grid"><a class="library-card" href="aaro-uap-workshop-2025.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/aaro-uap-workshop-2025-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Methods &amp; media</span><span>Jun 21, 2026</span></div>
-    <h3>X Files Dossier Method</h3>
-    <p>Use a worked example from Cydonia to trace a claim from an orbital image to its source, compare interpretations and ask what observation could settle the question.</p>
+    <div class="library-card-meta"><span>UFO / UAP</span><span>Dec 10, 2026</span></div>
+    <h3>AARO UAP Workshop Paper (2025)</h3>
+    <p>How can three reports describe a single observation? AARO’s 2025 workshop shows why timestamps, translations and the original witness account matter when comparing UAP reports.</p>
   </div>
 </a>
-<a class="library-card" href="latest-ufo-sightings-watch.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/latest-ufo-sightings-watch-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="cia-readingroom-record-1693729.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/cia-readingroom-record-1693729-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>UFO / UAP</span><span>Jun 20, 2026</span></div>
-    <h3>Latest UFO Sightings watch</h3>
-    <p>A dated watchlist for UFO and UAP reports surfaced by a secondary aggregator. It records newly spotted leads and the checks needed before adding them to the archive.</p>
+    <div class="library-card-meta"><span>CIA / Remote Viewing</span><span>Dec 10, 2026</span></div>
+    <h3>CIA Reading Room Record 1693729</h3>
+    <p>A reference dossier for CIA Reading Room record 1693729. It preserves the record number and access trail while the document’s contents remain unverified in the archive.</p>
   </div>
 </a>
-<a class="library-card" href="ancient-civilizations-and-theories.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/ancient-civilizations-and-theories-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="cia-readingroom-record-273505.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/cia-readingroom-record-273505-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Jun 15, 2026</span></div>
-    <h3>Ancient Civilizations and Alternative Chronology</h3>
-    <p>An overview of the archive’s ancient civilizations research, from megalithic sites and flood traditions to alternative chronologies. It groups hypotheses by the kind of evidence needed to test them.</p>
+    <div class="library-card-meta"><span>CIA / Remote Viewing</span><span>Dec 10, 2026</span></div>
+    <h3>CIA Reading Room Record 273505</h3>
+    <p>Compare a 1978 GONDOLA WISH scan with the notebook’s CIA citation. The memo is identifiable by its release code. The link to print record 273505 remains unconfirmed.</p>
   </div>
 </a>
-<a class="library-card" href="ancient-civilizations-research-map.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/ancient-civilizations-research-map-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="gondola-wish.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/gondola-wish-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Jun 15, 2026</span></div>
-    <h3>Ancient Civilizations Research Map</h3>
-    <p>Follow research paths through deep prehistory, catastrophe memory and megalithic construction. The evidence ladder and research backlog show where the questions can be tested next.</p>
+    <div class="library-card-meta"><span>CIA / Remote Viewing</span><span>Dec 10, 2026</span></div>
+    <h3>GONDOLA WISH</h3>
+    <p>Read how a 1978 U.S. military intelligence memo framed research into remote viewing. The dossier follows its institutional context, document structure and surviving transcription.</p>
   </div>
 </a>
-<a class="library-card" href="diary-of-a-ceo-graham-hancock-archaeology-warning-antarctica-lost-civilization-doac.html">
-  <img class="library-card-image" src="assets/visuals/videos/Xs94KBeIiAo-400.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="ancient-water-on-mars-and-climate-loss.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/ancient-water-on-mars-and-climate-loss-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Jun 15, 2026</span></div>
-    <h3>Graham Hancock on archaeology and Antarctica</h3>
-    <p>A chapter guide to Graham Hancock’s interview on lost prehistory, Antarctica maps and the Younger Dryas. It also highlights the closing exchange about AI and separates interview claims from material evidence.</p>
+    <div class="library-card-meta"><span>Mars</span><span>Dec 10, 2026</span></div>
+    <h3>Ancient Water on Mars and Climate Loss</h3>
+    <p>Trace the evidence for ancient water on Mars through rover observations and NASA research. The dossier connects past lakes and rivers to the mechanisms that may have changed the planet’s climate.</p>
   </div>
 </a>
-<a class="library-card" href="diary-of-a-ceo-index.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/diary-of-a-ceo-index-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="ancient-ocean-on-mars-evidence-vs-open-debate.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/ancient-ocean-on-mars-evidence-vs-open-debate-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Methods &amp; media</span><span>Jun 15, 2026</span></div>
-    <h3>The Diary Of A CEO — X Files source folder</h3>
-    <p>Find episodes from The Diary Of A CEO covered in the archive, with a guide to how their chapters, excerpts and claims are catalogued for follow-up research.</p>
+    <div class="library-card-meta"><span>Mars</span><span>Dec 10, 2026</span></div>
+    <h3>Ancient Ocean on Mars: Evidence vs Open Debate</h3>
+    <p>Could an ocean once have occupied Mars’s northern lowlands? This dossier reviews what supports the hypothesis and which parts of the shoreline and climate story are still debated.</p>
   </div>
 </a>
-<a class="library-card" href="lex-fridman-podcast-graham-hancock-lost-civilization-ice-age-ancient-human-history-lex-fridman-449.html">
-  <img class="library-card-image" src="assets/visuals/videos/NMHiLvirCb0-400.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="cydonia-martian-mystery-region.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/cydonia-martian-mystery-region-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Jun 15, 2026</span></div>
-    <h3>Graham Hancock on lost Ice Age civilizations</h3>
-    <p>Follow Graham Hancock’s Ice Age civilization thesis through the interview’s chapters, including the Sahara, Amazon and submerged continental shelves. The dossier records claims and possible checks.</p>
+    <div class="library-card-meta"><span>Mars</span><span>Dec 10, 2026</span></div>
+    <h3>Cydonia: Martian Mystery Region</h3>
+    <p>Explore the geology of Cydonia alongside the history of the Face on Mars. The dossier ties orbital imagery to terrain, ice and climate while tracing the region’s reputation as a mystery.</p>
   </div>
 </a>
-<a class="library-card" href="lex-fridman-podcast-index.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/lex-fridman-podcast-index-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="mars-canals-schiaparelli-lowell-and-the-interpretive-error.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/mars-canals-schiaparelli-lowell-and-the-interpretive-error-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Methods &amp; media</span><span>Jun 15, 2026</span></div>
-    <h3>Lex Fridman Podcast — X Files source folder</h3>
-    <p>Find the Lex Fridman interviews covered in the archive. Each episode has a research guide, including chapter references and questions to follow up at the source.</p>
+    <div class="library-card-meta"><span>Mars</span><span>Dec 10, 2026</span></div>
+    <h3>Mars Canals: Schiaparelli, Lowell, and the Interpretive Error</h3>
+    <p>Trace how Schiaparelli’s observations and Lowell’s interpretations grew into the Martian canal story. The timeline shows how viewing conditions, language and expectations shaped the claim.</p>
   </div>
 </a>
-<a class="library-card" href="something-big-happened-in-12000-bc-matthew-lacroix.html">
-  <img class="library-card-image" src="assets/visuals/videos/A_LsUSxTm7A-400.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+<a class="library-card" href="mars-x-files-anomalies-vs-official-readings.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/mars-x-files-anomalies-vs-official-readings-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Jun 8, 2026</span></div>
-    <h3>Something Big Happened in 12,000 BC — Matthew LaCroix / Jesse Michels</h3>
-    <p>A claim-by-claim guide to Matthew LaCroix’s interview with Jesse Michels, covering late-Pleistocene catastrophe and the proposal of an older shared tradition. It identifies research leads for testing each cluster.</p>
+    <div class="library-card-meta"><span>Mars</span><span>Dec 10, 2026</span></div>
+    <h3>Mars X Files: Anomalies vs Official Readings</h3>
+    <p>Compare planetary data, unusual-looking features and Martian folklore in a single reference chart. Use it to move from a claim or image to the relevant scientific reading.</p>
   </div>
-</a></div>
-<h2 class="month-heading">May 2026</h2><div class="library-grid"><a class="library-card" href="backrooms-kane-pixels-sun-alchemy.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/backrooms-kane-pixels-sun-alchemy-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+</a>
+<a class="library-card" href="derinkuyu-kaymakli-underground-cities.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/derinkuyu-kaymakli-underground-cities-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Uncanny / Liminal</span><span>May 13, 2026</span></div>
-    <h3>Backrooms Kane Pixels Sun and Alchemy Motif</h3>
-    <p>Two fan essays connect the recurring sun in Kane Pixels’ Backrooms to alchemical imagery. The dossier follows the motifs through the series and identifies where the interpretation remains speculative.</p>
+    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Dec 10, 2026</span></div>
+    <h3>Derinkuyu and Kaymakli Underground Cities</h3>
+    <p>Explore two underground cities in Cappadocia through their layout, ventilation and accepted archaeological context. The dossier also records alternative interpretations and the evidence they would require.</p>
+  </div>
+</a>
+<a class="library-card" href="mesopotamian-flood-texts-and-noah-lineage.html">
+  <img class="library-card-image" src="assets/visuals/dossiers/mesopotamian-flood-texts-and-noah-lineage-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
+  <div class="library-card-body">
+    <div class="library-card-meta"><span>Ancient Civilizations</span><span>Dec 10, 2026</span></div>
+    <h3>Mesopotamian Flood Texts and the Noah Lineage</h3>
+    <p>Compare the narrative elements shared by Mesopotamian flood texts and the story of Noah, then follow the textual evidence and the limits of proposed links between them.</p>
   </div>
 </a>
 <a class="library-card" href="house-of-leaves-labyrinth-uncanny-architecture.html">
   <img class="library-card-image" src="assets/visuals/dossiers/house-of-leaves-labyrinth-uncanny-architecture-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
   <div class="library-card-body">
-    <div class="library-card-meta"><span>Uncanny / Liminal</span><span>May 2, 2026</span></div>
+    <div class="library-card-meta"><span>Uncanny / Liminal</span><span>Dec 10, 2026</span></div>
     <h3>House of Leaves — Labyrinth, Uncanny Architecture and Impossible Evidence</h3>
     <p>Mark Z. Danielewski’s novel turns a house into an impossible space and its documentation into part of the story. Follow its layered narrators, contested evidence and links to contemporary liminal fiction.</p>
-  </div>
-</a>
-<a class="library-card" href="uncanny-liminal-research-map.html">
-  <img class="library-card-image" src="assets/visuals/dossiers/uncanny-liminal-research-map-thumb.jpg" width="480" height="320" loading="lazy" decoding="async" alt="">
-  <div class="library-card-body">
-    <div class="library-card-meta"><span>Uncanny / Liminal</span><span>May 2, 2026</span></div>
-    <h3>Uncanny / Liminal Research Map</h3>
-    <p>A map of liminal architecture, nostalgia, weird fiction and analog horror. It defines the recurring terms and connects literary works, online aesthetics and the Backrooms dossiers.</p>
   </div>
 </a></div>
 </section>
@@ -156,6 +163,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

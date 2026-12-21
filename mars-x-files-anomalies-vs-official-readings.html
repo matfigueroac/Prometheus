@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mars X Files: Anomalies vs Official Readings</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,8 +65,9 @@
       <div class="dossier-kicker">Dossier <a href="topic-mars.html">Mars</a></div>
       <h1 id="mars-x-files-anomalies-vs-official-readings">Mars X Files: Anomalies vs Official Readings</h1>
       <p class="dossier-standfirst">Compare planetary data, unusual-looking features and Martian folklore in a single reference chart. Use it to move from a claim or image to the relevant scientific reading.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>5 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/mars-x-files-anomalies-vs-official-readings.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/mars-x-files-anomalies-vs-official-readings-thumb.jpg">
@@ -78,11 +87,12 @@
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>Framework node to read Mars within X Files without mixing three different layers: <code>real planetary data</code>, <code>visual anomalies</code>, <code>speculative lore</code>. The idea is not to kill the Martian imaginary, but to organize it to distinguish which part belongs to geology and climatology, which part belongs to observation error and which part belongs to cultural mythology.</p>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The paired images let you compare the same terrain at different resolutions.</div><!-- /evidence -->
+<p>A shape can be real even when the story attached to it changes. In the <a href="https://science.nasa.gov/photojournal/mars-orbiter-camera-views-the-face-on-mars-comparison-with-viking/">NASA · Viking and Mars Orbiter Camera comparison</a>, pick one detail of the “Face” and trace it across the frames. Describe the ridge or shadow first. Then ask which features would have to persist under different lighting to support an architectural interpretation.</p>
 <h2 id="what-does-it-actually-contain">What does it actually contain?</h2>
 <ul><li>a read rule to separate <code>past habitability</code> from <code>lost civilization</code></li><li>the bridge between <a href="cydonia-martian-mystery-region.html">Cydonia: Martian Mystery Region</a>, <a href="face-on-mars-official-image-reanalysis.html">Face on Mars: Official Image Reanalysis</a> and <a href="cia-mars-exploration-1984.html">CIA Mars Exploration 1984</a></li><li>a simple framework to classify claims about Mars into <code>strong</code>, <code>debated</code> and <code>speculative</code></li><li>an operational table to contrast the X Files narrative with the official/scientific reading</li></ul>
 <h2 id="why-it-matters-within-x-files">Why it matters within X Files</h2>
-<ul><li>Mars concentrates a rare mix of hard science, ambiguous images and folklore of ancient civilizations</li><li>It is one of the best cases to study how a visual anomaly becomes a lasting myth</li><li>allows linking package <code>NASA / geology / ancient water</code> with package <code>CIA / Stargate / remote viewing</code></li><li>prevents the wiki from being binary between <code>todo era una roca</code> and <code>todo era una ruina extraterrestre</code></li></ul>
+<ul><li>Mars concentrates a rare mix of hard science, ambiguous images and folklore of ancient civilizations</li><li>It is one of the best cases to study how a visual anomaly becomes a lasting myth</li><li>allows linking package <code>NASA / geology / ancient water</code> with package <code>CIA / Stargate / remote viewing</code></li><li>prevents the wiki from being binary between <code>every feature was a rock</code> and <code>every feature was an alien ruin</code></li></ul>
 <h2 id="the-3-layers-that-should-always-be-separated">The 3 layers that should always be separated</h2>
 <h3 id="1-strong-planetary-layer">1) Strong planetary layer</h3>
 <p>Here comes what is reasonably well supported by the official sources kept:</p>
@@ -97,11 +107,12 @@
 <p>The useful question is not <code>Was Mars inhabited by an advanced civilization?</code>, because the sources in this package do not allow for a strong answer to that. The useful question is:</p>
 <blockquote><p>How does solid scientific data about a wetter ancient Mars coexist in the same topic with visual and narrative interpretations that scalete towards ruins, faces and disappeared civilizations?</p></blockquote>
 <h2 id="operating-chart-claim-vs-official-reading">Operating chart: claim vs official reading</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>An artificial origin is one proposed explanation for a shape. Look for features that natural erosion would struggle to produce.</div><!-- /evidence -->
 <div class="table-scroll" role="region" aria-labelledby="operating-chart-claim-vs-official-reading" tabindex="0"><table><thead><tr><th scope="col">Claim / reason</th><th scope="col">Signal that feeds it</th><th scope="col">Official/strong reading</th><th scope="col">Useful status</th></tr></thead><tbody>
-<tr><td><code>ancient Mars fue muy distinto al actual</code></td><td>geology, climate, water, past habitability</td><td>broadly consistent with NASA and recent planetary literature</td><td>strong</td></tr>
+<tr><td><code>ancient Mars differed from the planet we see today</code></td><td>geology, climate, water, past habitability</td><td>broadly consistent with NASA and recent planetary literature</td><td>strong</td></tr>
 <tr><td><code>Cydonia is a strange and special region</code></td><td>transitional relief, mesas, craters, shallow ice, cultural history of the Face</td><td>Yes, it is a geologically interesting region; that does not make it artificial</td><td>strong with cultural drift</td></tr>
 <tr><td><code>The Face looks like a sculpture</code></td><td>Viking images with low resolution and favorable shading</td><td>high resolution + different lighting strongly reduce anthropomorphic reading</td><td>weak as material evidence</td></tr>
-<tr><td><code>Formas cuadradas o radiales son ruinas</code></td><td>partial patterns, edges, reflections, angles</td><td>Without topographic and geomorphological context this is nothing more than visual suspicion</td><td>speculative</td></tr>
+<tr><td><code>Square or radial shapes are ruins</code></td><td>partial patterns, edges, reflections, angles</td><td>Without topographic and geomorphological context this is nothing more than visual suspicion</td><td>speculative</td></tr>
 <tr><td><code>Canals and routes indicate engineering</code></td><td>human analogy to apparent furrows, valleys or channels</td><td>are often reinterpreted as geological features or reading artifacts</td><td>weak / debated depending on the case</td></tr>
 <tr><td><code>There was a lost Martian civilization</code></td><td>sum of anomalies + narrative desire + remote viewing</td><td>no strong empirical support appears in these sources</td><td>speculative</td></tr>
 <tr><td><code>The CIA recorded information about ancient Mars</code></td><td>Stargate declassified document</td><td>yes, as a historical document of the program; not as content validation</td><td>documentary authentic, empirically weak</td></tr>
@@ -119,7 +130,7 @@
 <h2 id="rule-of-thumb-for-reading-any-martian-note">Rule of thumb for reading any Martian note</h2>
 <h3 id="if-the-note-talks-about-water-climate-ice-atmosphere-or-past-habitability">If the note talks about water, climate, ice, atmosphere or past habitability</h3>
 <p>Treat it as potentially strong planetary science.</p>
-<h3 id="if-the-note-depends-on-a-way-that-parece-something-human">If the note depends on a way that <code>parece</code> something human</h3>
+<h3 id="if-the-note-depends-on-a-way-that-parece-something-human">If the note depends on a way that <code>looks like</code> something human</h3>
 <p>Treat it first as a problem of perception and resolution.</p>
 <h3 id="if-the-note-jumps-from-form-to-the-story-of-civilization">If the note jumps from form to the story of civilization</h3>
 <p>Ask for additional material evidence: geological context, multiple images, topography, papers, measurements and not just visual analogy.</p>
@@ -146,7 +157,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p>This entry cites the archive notebook. Follow the linked dossiers for further context.</p><p class="dossier-source-path">Obsidian note · <code>resources/mars-x-files-anomalies-vs-official-readings.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://science.nasa.gov/photojournal/mars-orbiter-camera-views-the-face-on-mars-comparison-with-viking/">NASA · Viking and Mars Orbiter Camera comparison</a></p><p class="dossier-source-path">Obsidian note · <code>resources/mars-x-files-anomalies-vs-official-readings.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -173,7 +184,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Compare planetary data, unusual-looking features and Martian folklore in a single reference chart. Use it to move from a claim or image to the relevant scientific reading.</p></div><div><span>Evidence type</span><p>resource</p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
+      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Compare planetary data, unusual-looking features and Martian folklore in a single reference chart. Use it to move from a claim or image to the relevant scientific reading.</p></div><div><span>Evidence type</span><p>resource</p></div><div><span>Source quality</span><p>Images document landforms. A claim about their origin needs a test that distinguishes competing explanations.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -192,7 +203,7 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>26</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>36</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>12</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>1072</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>25</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>36</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>15</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>1078</b></div></div>
     </div>
 
 
@@ -218,6 +229,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

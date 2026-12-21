@@ -4,9 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>X Files</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
-  <link rel="stylesheet" href="assets/trails.css">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/trails.css?v=4340cd487c">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="map">
 
@@ -29,11 +37,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,9 +65,10 @@
     <div class="dossier-heading">
       <div class="dossier-kicker">Prometheus archive</div>
       <h1 id="x-files">Research map</h1>
-      <p class="dossier-standfirst">Trace a question through photographs, transcripts and published studies. Each stop opens the passage used in the investigation.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Jun 15, 2026</span>
+      <p class="dossier-standfirst">Choose an investigation. Follow three linked passages from the original record to a question you can test.</p>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>3 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="testimony" href="#evidence-testimony" aria-label="Testimony · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><a class="evidence-link" data-evidence="fiction" href="#evidence-fiction" aria-label="Fiction · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/x-files.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/x-files-thumb.jpg">
@@ -68,44 +77,44 @@
   </header>
   <section id="evidence-trails" class="evidence-atlas" aria-labelledby="atlas-title">
   <div class="library-section-heading"><h2 id="atlas-title">Evidence trails</h2><a href="#subarea-map">Topic directory <span aria-hidden="true">↓</span></a></div>
-  <article id="trail-cydonia" class="atlas-route" aria-labelledby="trail-cydonia-title">
-    <header><small>Mars</small><h3 id="trail-cydonia-title">Cydonia in two exposures</h3><p>Which parts of the “face” survive a second observation?</p></header>
+  <article id="trail-cydonia" class="atlas-route" data-label="Cydonia" aria-labelledby="trail-cydonia-title">
+    <header><img src="assets/visuals/topics/mars-thumb.jpg" alt="" width="480" height="320" loading="lazy"><small>Mars</small><h3 id="trail-cydonia-title">Cydonia in two exposures</h3><p>Which parts of the “face” survive a second observation?</p></header>
     <ol aria-label="Cydonia in two exposures reading sequence">
-      <li><a href="face-on-mars-official-image-reanalysis.html#1-phase-viking"><small>Observation</small><strong>The Viking frame</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="face-on-mars-official-image-reanalysis.html#what-the-official-reanalysis-shows"><small>Comparison</small><strong>The same mesa in 1998</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="x-files-dossier-method.html#critical-reading"><small>Interpretation</small><strong>What the shadow can explain</strong><span aria-hidden="true">↗</span></a></li>
+      <li><a href="face-on-mars-official-image-reanalysis.html#1-phase-viking"><small>Observation</small><strong>The Viking frame</strong><em>Where does the shadow begin?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="face-on-mars-official-image-reanalysis.html#what-the-official-reanalysis-shows"><small>Comparison</small><strong>The same mesa in 1998</strong><em>Which ridges can you still trace?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="x-files-dossier-method.html#critical-reading"><small>Interpretation</small><strong>What the shadow can explain</strong><em>What would count as evidence of carving?</em><span aria-hidden="true">↗</span></a></li>
     </ol>
   </article>
-  <article id="trail-stargate" class="atlas-route" aria-labelledby="trail-stargate-title">
-    <header><small>CIA / Remote viewing</small><h3 id="trail-stargate-title">Inside the Mars session</h3><p>Follow the target instructions, the exchange in the room and its later retelling.</p></header>
+  <article id="trail-stargate" class="atlas-route" data-label="Stargate" aria-labelledby="trail-stargate-title">
+    <header><img src="assets/visuals/topics/cia-thumb.jpg" alt="" width="480" height="320" loading="lazy"><small>CIA / Remote viewing</small><h3 id="trail-stargate-title">Inside the Mars session</h3><p>Follow the target instructions, the exchange in the room and its later retelling.</p></header>
     <ol aria-label="Inside the Mars session reading sequence">
-      <li><a href="cia-mars-exploration-1984.html#previous-protocol"><small>Instructions</small><strong>The sealed target card</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="cia-mars-exploration-1984.html#full-transcript"><small>Testimony</small><strong>The monitor and the subject</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="stargate-documentary-trilogy-index.html#part-3-mars-monroe-and-maximum-expansion"><small>Retelling</small><strong>Mars in the Stargate films</strong><span aria-hidden="true">↗</span></a></li>
+      <li><a href="cia-mars-exploration-1984.html#previous-protocol"><small>Instructions</small><strong>The sealed target card</strong><em>What was written on the card?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="cia-mars-exploration-1984.html#full-transcript"><small>Testimony</small><strong>The monitor and the subject</strong><em>Which details came from the monitor?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="stargate-documentary-trilogy-index.html#part-3-mars-monroe-and-maximum-expansion"><small>Retelling</small><strong>Mars in the Stargate films</strong><em>What did the filmmakers add?</em><span aria-hidden="true">↗</span></a></li>
     </ol>
   </article>
-  <article id="trail-palomar" class="atlas-route" aria-labelledby="trail-palomar-title">
-    <header><small>UFO / UAP</small><h3 id="trail-palomar-title">Reading the Palomar study</h3><p>Trace an association on photographic plates from the counts to the limits of the result.</p></header>
+  <article id="trail-palomar" class="atlas-route" data-label="Palomar" aria-labelledby="trail-palomar-title">
+    <header><img src="assets/visuals/topics/uap-thumb.jpg" alt="" width="480" height="320" loading="lazy"><small>UFO / UAP</small><h3 id="trail-palomar-title">Reading the Palomar study</h3><p>Trace an association on photographic plates from the counts to the limits of the result.</p></header>
     <ol aria-label="Reading the Palomar study reading sequence">
-      <li><a href="uap-nuclear-sites-peer-reviewed-validation.html#added-primary-sources"><small>Sources</small><strong>Paper and preprint</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="uap-nuclear-sites-peer-reviewed-validation.html#what-the-papers-say"><small>Measurement</small><strong>Days with a transient</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="uap-nuclear-sites-peer-reviewed-validation.html#comparative-critical-evaluation"><small>Inference</small><strong>What the association supports</strong><span aria-hidden="true">↗</span></a></li>
+      <li><a href="uap-nuclear-sites-peer-reviewed-validation.html#added-primary-sources"><small>Sources</small><strong>Paper and preprint</strong><em>Which version of the study are you reading?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="uap-nuclear-sites-peer-reviewed-validation.html#what-the-papers-say"><small>Measurement</small><strong>Days with a transient</strong><em>What counts as a day with a detection?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="uap-nuclear-sites-peer-reviewed-validation.html#comparative-critical-evaluation"><small>Inference</small><strong>What the association supports</strong><em>Which other explanations remain possible?</em><span aria-hidden="true">↗</span></a></li>
     </ol>
   </article>
-  <article id="trail-flood" class="atlas-route" aria-labelledby="trail-flood-title">
-    <header><small>Ancient civilizations</small><h3 id="trail-flood-title">A flood story across texts</h3><p>How far can a shared plot take us toward a shared history?</p></header>
+  <article id="trail-flood" class="atlas-route" data-label="Flood myths" aria-labelledby="trail-flood-title">
+    <header><img src="assets/visuals/topics/ancient-thumb.jpg" alt="" width="480" height="320" loading="lazy"><small>Ancient civilizations</small><h3 id="trail-flood-title">A flood story across texts</h3><p>How far can a shared plot take us toward a shared history?</p></header>
     <ol aria-label="A flood story across texts reading sequence">
-      <li><a href="mesopotamian-flood-texts-and-noah-lineage.html#text-cluster"><small>Texts</small><strong>The Mesopotamian accounts</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="mesopotamian-flood-texts-and-noah-lineage.html#shared-narrative-elements"><small>Comparison</small><strong>Motifs shared with Genesis</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="younger-dryas-catastrophe-and-civilization-memory.html#distinguish-three-different-claims"><small>Chronology</small><strong>Dating a catastrophe claim</strong><span aria-hidden="true">↗</span></a></li>
+      <li><a href="mesopotamian-flood-texts-and-noah-lineage.html#text-cluster"><small>Texts</small><strong>The Mesopotamian accounts</strong><em>Who is warned in each account?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="mesopotamian-flood-texts-and-noah-lineage.html#shared-narrative-elements"><small>Comparison</small><strong>Motifs shared with Genesis</strong><em>Which events occur in the same order?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="younger-dryas-catastrophe-and-civilization-memory.html#distinguish-three-different-claims"><small>Chronology</small><strong>Dating a catastrophe claim</strong><em>What evidence could date the event?</em><span aria-hidden="true">↗</span></a></li>
     </ol>
   </article>
-  <article id="trail-backrooms" class="atlas-route" aria-labelledby="trail-backrooms-title">
-    <header><small>Uncanny / Liminal</small><h3 id="trail-backrooms-title">From room to fictional archive</h3><p>See how an image becomes a setting and how a film gives that setting a past.</p></header>
+  <article id="trail-backrooms" class="atlas-route" data-label="Backrooms" aria-labelledby="trail-backrooms-title">
+    <header><img src="assets/visuals/topics/liminal-thumb.jpg" alt="" width="480" height="320" loading="lazy"><small>Uncanny / Liminal</small><h3 id="trail-backrooms-title">From room to fictional archive</h3><p>See how an image becomes a setting and how a film gives that setting a past.</p></header>
     <ol aria-label="From room to fictional archive reading sequence">
-      <li><a href="backrooms-liminal-spaces-deep-dive.html#original-image-and-real-context"><small>Photograph</small><strong>The original room</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="backrooms-kane-pixels-timeline.html#main-timeline"><small>Adaptation</small><strong>The Kane Pixels chronology</strong><span aria-hidden="true">↗</span></a></li>
-      <li><a href="house-of-leaves-labyrinth-uncanny-architecture.html#narrative-architecture"><small>Comparison</small><strong>A house built from documents</strong><span aria-hidden="true">↗</span></a></li>
+      <li><a href="backrooms-liminal-spaces-deep-dive.html#original-image-and-real-context"><small>Photograph</small><strong>The original room</strong><em>What was the room used for?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="backrooms-kane-pixels-timeline.html#main-timeline"><small>Adaptation</small><strong>The Kane Pixels chronology</strong><em>Which dates belong to the fictional world?</em><span aria-hidden="true">↗</span></a></li>
+      <li><a href="house-of-leaves-labyrinth-uncanny-architecture.html#narrative-architecture"><small>Comparison</small><strong>A house built from documents</strong><em>How does the book make its house feel real?</em><span aria-hidden="true">↗</span></a></li>
     </ol>
   </article>
 </section>
@@ -123,6 +132,7 @@
       <section class="note-body prose">
 <p>Choose a subject below, or start with an original document and follow its later interpretations.</p>
 <h2 id="operating-rule">How to read the archive</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The Mars images and the session transcript are both records. They document different things.</div><!-- /evidence -->
 <p>Start with the source closest to the event. A camera records light from a landscape. A transcript records words spoken in a room. Each can answer a different question about Mars.</p>
 <p>For a concrete example, compare the <a href="cia-mars-exploration-1984.html#full-transcript">declassified Mars session</a> with the <a href="stargate-documentary-trilogy-index.html">Stargate films</a>.</p>
 <p>Editorial method: <a href="x-files-dossier-method.html">X Files Dossier Method</a></p>
@@ -138,18 +148,21 @@
 <h2 id="subarea-map">Topic directory</h2>
 <nav class="research-paths" aria-labelledby="research-paths-title"><h2 id="research-paths-title">Jump to a subject</h2><div class="path-groups"><div><h3>Case files</h3><ul><li><a href="#cia-stargate-remote-viewing">CIA / Stargate / remote viewing<span aria-hidden="true">↓</span></a></li><li><a href="#ufo-uap-government">UFO / UAP / government<span aria-hidden="true">↓</span></a></li><li><a href="#mars-anomalies-science-and-folklore">Mars: anomalies, science and folklore<span aria-hidden="true">↓</span></a></li><li><a href="#ancient-civilizations-alternative-archaeology">Ancient civilizations / alternative archaeology<span aria-hidden="true">↓</span></a></li><li><a href="#uncanny-liminal">Uncanny / Liminal<span aria-hidden="true">↓</span></a></li></ul></div><div><h3>Interview series</h3><ul><li><a href="#lex-fridman-podcast">Lex Fridman Podcast<span aria-hidden="true">↓</span></a></li><li><a href="#the-diary-of-a-ceo">The Diary Of A CEO<span aria-hidden="true">↓</span></a></li></ul></div></div></nav>
 <h3 id="cia-stargate-remote-viewing">CIA / Stargate / remote viewing</h3>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-testimony" data-evidence="testimony" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Session transcripts preserve what participants said they perceived.</div><!-- /evidence -->
 <ul><li><a href="cia-mars-exploration-1984.html">CIA Mars Exploration 1984</a></li><li><a href="gondola-wish.html">GONDOLA WISH</a></li><li><a href="cia-readingroom-record-273505.html">CIA Reading Room Record 273505</a></li><li><a href="cia-readingroom-record-1693729.html">CIA Reading Room Record 1693729</a></li><li><a href="how-the-cia-spent-millions-on-psychic-spies-project-stargate-documentary-1.html">How The CIA Spent Millions On Psychic Spies - PROJECT: STARGATE (Documentary 1 of 3)</a></li><li><a href="how-the-cia-spent-millions-on-psychic-spies-project-stargate-documentary-2.html">How The CIA Spent Millions On Psychic Spies - PROJECT: STARGATE (Documentary 2 of 3)</a></li><li><a href="how-the-cia-spent-millions-on-psychic-spies-project-stargate-documentary-3.html">How The CIA Spent Millions On Psychic Spies - PROJECT: STARGATE (Documentary 3 of 3)</a></li><li><a href="stargate-documentary-trilogy-index.html">Stargate documentary trilogy index</a></li></ul>
 <h3 id="ufo-uap-government">UFO / UAP / government</h3>
 <ul><li><a href="uap-nuclear-sites-peer-reviewed-validation.html">Palomar sky plates, nuclear tests and UAP reports</a></li><li><a href="aaro-uap-workshop-2025.html">AARO UAP Workshop Paper (2025)</a></li><li><a href="latest-ufo-sightings-watch.html">Latest UFO Sightings watch</a></li></ul>
 <h3 id="mars-anomalies-science-and-folklore">Mars: anomalies, science and folklore</h3>
 <ul><li><a href="mars-x-files-map.html">Mars X Files Map</a></li><li><a href="mars-x-files-anomalies-vs-official-readings.html">Mars X Files: Anomalies vs Official Readings</a></li><li><a href="cydonia-martian-mystery-region.html">Cydonia: Martian Mystery Region</a></li><li><a href="face-on-mars-official-image-reanalysis.html">Face on Mars: Official Image Reanalysis</a></li><li><a href="ancient-water-on-mars-and-climate-loss.html">Ancient Water on Mars and Climate Loss</a></li><li><a href="ancient-ocean-on-mars-evidence-vs-open-debate.html">Ancient Ocean on Mars: Evidence vs Open Debate</a></li><li><a href="mars-canals-schiaparelli-lowell-and-the-interpretive-error.html">Mars Canals: Schiaparelli, Lowell, and the Interpretive Error</a></li></ul>
 <h3 id="ancient-civilizations-alternative-archaeology">Ancient civilizations / alternative archaeology</h3>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Proposed links between distant cultures need dates and evidence of contact.</div><!-- /evidence -->
 <ul><li><a href="ancient-civilizations-research-map.html">Ancient Civilizations Research Map</a></li><li><a href="ancient-civilizations-and-theories.html">Ancient Civilizations and Alternative Chronology</a></li><li><a href="mesopotamian-flood-texts-and-noah-lineage.html">Mesopotamian Flood Texts and the Noah Lineage</a></li><li><a href="younger-dryas-catastrophe-and-civilization-memory.html">Younger Dryas, Catastrophe and Civilization Memory</a></li><li><a href="derinkuyu-kaymakli-underground-cities.html">Derinkuyu and Kaymakli Underground Cities</a></li><li><a href="lake-van-urartu-and-old-holy-land-thesis.html">Lake Van, Urartu and the Old Holy Land Thesis</a></li><li><a href="sacred-geometry-and-recurring-symbol-systems.html">Sacred Geometry and Recurring Symbol Systems</a></li><li><a href="something-big-happened-in-12000-bc-matthew-lacroix.html">Something Big Happened in 12,000 BC — Matthew LaCroix / Jesse Michels</a></li><li><a href="lex-fridman-podcast-graham-hancock-lost-civilization-ice-age-ancient-human-history-lex-fridman-449.html">Graham Hancock: Lost Civilization of the Ice Age &amp; Ancient Human History | Lex Fridman Podcast #449</a></li><li><a href="diary-of-a-ceo-graham-hancock-archaeology-warning-antarctica-lost-civilization-doac.html">Graham Hancock: Archaeology Warning / Antarctica Maps | The Diary Of A CEO</a></li><li><a href="matthew-lacroix.html">Matthew LaCroix</a></li></ul>
 <h3 id="lex-fridman-podcast">Lex Fridman Podcast</h3>
 <ul><li><a href="lex-fridman-podcast-index.html">Lex Fridman Podcast — X Files source folder</a></li><li><a href="lex-fridman-podcast-graham-hancock-lost-civilization-ice-age-ancient-human-history-lex-fridman-449.html">Graham Hancock: Lost Civilization of the Ice Age &amp; Ancient Human History | Lex Fridman Podcast #449</a></li><li><a href="lex-fridman-podcast-annie-jacobsen-nuclear-war-cia-kgb-aliens-area-51-roswell-secrecy-lex-fridman-420.html">Annie Jacobsen: Nuclear War, CIA, KGB, Aliens, Area 51, Roswell &amp; Secrecy | Lex Fridman Podcast #420</a></li><li><a href="lex-fridman-podcast-garry-nolan-ufos-and-aliens-lex-fridman-262.html">Garry Nolan: UFOs and Aliens | Lex Fridman Podcast #262</a></li></ul>
 <h3 id="the-diary-of-a-ceo">The Diary Of A CEO</h3>
 <ul><li><a href="diary-of-a-ceo-index.html">The Diary Of A CEO — X Files source folder</a></li><li><a href="diary-of-a-ceo-graham-hancock-archaeology-warning-antarctica-lost-civilization-doac.html">Graham Hancock: Archaeology Warning / Antarctica Maps | The Diary Of A CEO</a></li></ul>
 <h3 id="uncanny-liminal">Uncanny / Liminal</h3>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-fiction" data-evidence="fiction" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The Backrooms and House of Leaves explore impossible spaces through storytelling.</div><!-- /evidence -->
 <ul><li><a href="uncanny-liminal-research-map.html">Uncanny / Liminal Research Map</a></li><li><a href="house-of-leaves-labyrinth-uncanny-architecture.html">House of Leaves — Labyrinth, Uncanny Architecture and Impossible Evidence</a></li><li><a href="backrooms-liminal-spaces-deep-dive.html">Backrooms and Liminal Spaces Deep Dive</a></li><li><a href="backrooms-kane-pixels-timeline.html">Backrooms Kane Pixels Timeline</a></li><li><a href="backrooms-kane-pixels-sun-alchemy.html">Backrooms Kane Pixels Sun and Alchemy Motif</a></li></ul>
 <h2 id="suggested-tags">Explore by subject</h2><div class="dossier-tags subject-links"><a href="search.html?q=x-files">x-files</a><a href="search.html?q=ufo">ufo</a><a href="search.html?q=uap">uap</a><a href="search.html?q=cia">cia</a><a href="search.html?q=remote-viewing">remote-viewing</a><a href="search.html?q=uncanny">uncanny</a><a href="search.html?q=liminal-spaces">liminal-spaces</a><a href="search.html?q=hauntology">hauntology</a><a href="search.html?q=house-of-leaves">house-of-leaves</a><a href="search.html?q=backrooms">backrooms</a><a href="search.html?q=ancient-civilizations">ancient-civilizations</a><a href="search.html?q=lost-civilization">lost-civilization</a><a href="search.html?q=younger-dryas">younger-dryas</a></div>
 <h2 id="related">Related</h2>
@@ -231,6 +244,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stargate documentary trilogy index</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -59,6 +67,7 @@
       <p class="dossier-standfirst">Start here for the three Stargate films in order. Compare their key people, claims and evidence across episodes, then follow the links to the individual dossier and archival records.</p>
       <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
               <span>4 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="testimony" href="#evidence-testimony" aria-label="Testimony · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/stargate-documentary-trilogy-index.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/stargate-documentary-trilogy-index-thumb.jpg">
@@ -89,11 +98,14 @@
 <p>5. Behind Stargate There Might Be a Bigger Problem About Consciousness, Nonlocal Perception, and Anomalies</p>
 <h2 id="how-to-read-the-trilogy-correctly">How to read the trilogy correctly</h2>
 <h3 id="layer-1-verifiable-history">Layer 1 — verifiable history</h3>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Dated records document the program’s existence and the questions its staff investigated.</div><!-- /evidence -->
 <p>The most solid thing about the package is that there was:</p>
 <ul><li>SRI</li><li>DIA / CIA / Army / Fort Meade</li><li>declassified documents</li><li>real historical names</li><li>sessions, memos and tasking within the Stargate ecosystem</li></ul>
 <h3 id="layer-2-testimonial-defense-of-the-program">Layer 2 — testimonial defense of the program</h3>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-testimony" data-evidence="testimony" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Participants describe their experiences and offer judgments about the program’s usefulness.</div><!-- /evidence -->
 <p>Enter McMoneagle, Edwin May, Hal Puthoff, Ingo Swann and others. The strength is in the insider knowledge and the historical context, but it is still testimonial material.</p>
 <h3 id="layer-3-extraordinary-claims">Layer 3 — extraordinary claims</h3>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The claim that information could be obtained at a distance requires a test that rules out ordinary cues.</div><!-- /evidence -->
 <p>Here are the most fragile jumps:</p>
 <ul><li>very high hit rates without visible full audit</li><li>spectacular operations difficult to verify</li><li>Uri Geller</li><li>ancient mars</li><li>Monroe Institute as a door to expanded states of consciousness</li></ul>
 <h3 id="cover-4-cultural-narrative">Cover 4 — cultural narrative</h3>
@@ -106,6 +118,7 @@
 <p><a href="how-the-cia-spent-millions-on-psychic-spies-project-stargate-documentary-2.html">How The CIA Spent Millions On Psychic Spies - PROJECT: STARGATE (Documentary 2 of 3)</a></p>
 <ul><li>shifts focus to McMoneagle and Edwin May</li><li>attempts to give greater operational and scientific weight to the program</li><li>introduces metrics, oversight, agencies and claimed results</li><li>adds the Uri Geller block, which raises the profile but also the controversy</li><li>main function: argue that the program produced something more serious than simple folklore</li></ul>
 <h3 id="part-3-mars-monroe-and-maximum-expansion">Part 3 — Mars, Monroe and maximum expansion</h3>
+<!-- trail stop --><nav class="trail-stop" aria-label="Evidence trail" data-stop="Mars in the Stargate films"><a href="x-files.html#trail-stargate">Inside the Mars session</a><small>Step 3 of 3</small><strong>What did the filmmakers add?</strong><div><a href="cia-mars-exploration-1984.html#full-transcript">← Previous</a><a href="x-files.html#evidence-trails">All trails →</a></div></nav><!-- /trail stop -->
 <p><a href="how-the-cia-spent-millions-on-psychic-spies-project-stargate-documentary-3.html">How The CIA Spent Millions On Psychic Spies - PROJECT: STARGATE (Documentary 3 of 3)</a></p>
 <ul><li>spin on session <code>Mars 1,000,000 BC</code></li><li>connects remote viewing with out-of-body states and Monroe Institute</li><li>expands the field from intelligence to cosmology and extreme anomalies</li><li>closes with an open position to continue exploring the phenomenon</li><li>main function: take Stargate to its most mythical and strange edge</li></ul>
 <h2 id="map-of-key-actors">Map of key actors</h2>
@@ -215,6 +228,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>
