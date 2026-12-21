@@ -383,12 +383,26 @@ function initImageViewer() {
     ['Surveyor', '1998 · Look for the broken ridge along the apparent mouth.'],
     ['Inverted', '1998 · The tones are reversed. Use the small crater at lower left to check the orientation.'],
   ];
-  const setZoom = enabled => {
+  const frame = stage.querySelector('.viewer-frame');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let motion;
+  const setZoom = (enabled, animate = false) => {
+    motion?.cancel();
+    const before = animate && !reduced.matches && frame.getBoundingClientRect();
     dialog.classList.toggle('zoomed', enabled);
     zoom.setAttribute('aria-pressed', String(enabled));
     zoom.textContent = enabled ? 'Fit image' : 'Zoom in';
     stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
     stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+    if (before) {
+      const after = frame.getBoundingClientRect();
+      const dx = before.x - after.x + (before.width - after.width) / 2;
+      const dy = before.y - after.y + (before.height - after.height) / 2;
+      motion = frame.animate([
+        { transform: `translate(${dx}px, ${dy}px) scale(${before.width / after.width})` },
+        { transform: 'none' }
+      ], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' });
+    }
   };
   const select = index => {
     dialog.dataset.panel = index;
@@ -415,7 +429,8 @@ function initImageViewer() {
       const source = link.hasAttribute('data-plate') ? document.querySelector('.field-plate img').src : link.href;
       dialog.querySelector('footer a').href = source;
       dialog.querySelector('strong').textContent = plate ? 'Cydonia · NASA / JPL / MSSS · PIA01442' : document.querySelector('h1').textContent;
-      img.src = source;
+      // Reuse the full-size cover when cached, keeping Original linked to the JPEG.
+      img.src = plate ? source : link.querySelector('img').src;
       tools.hidden = !plate;
       dialog.showModal();
       if (plate) select(0);
@@ -427,7 +442,28 @@ function initImageViewer() {
       }
     });
   });
-  zoom.addEventListener('click', () => setZoom(!dialog.classList.contains('zoomed')));
+  const toggleZoom = () => setZoom(!dialog.classList.contains('zoomed'), true);
+  zoom.addEventListener('click', toggleZoom);
+  frame.addEventListener('click', () => {
+    if (!dialog.classList.contains('zoomed')) toggleZoom();
+  });
+  img.draggable = false;
+  let drag;
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !dialog.classList.contains('zoomed')) return;
+    stage.setPointerCapture(event.pointerId);
+    drag = { x: stage.scrollLeft + event.clientX, y: stage.scrollTop + event.clientY };
+  });
+  stage.addEventListener('pointermove', event => {
+    if (!drag || !stage.hasPointerCapture(event.pointerId)) return;
+    stage.scrollTo(drag.x - event.clientX, drag.y - event.clientY);
+  });
+  stage.addEventListener('lostpointercapture', () => { drag = null; });
+  stage.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.repeat) return;
+    event.preventDefault();
+    toggleZoom();
+  });
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('keydown', event => {

@@ -409,8 +409,17 @@ body.reading-mode .dossier-mobile-outline { display: block; }
   .library-card-meta { font-size: .72rem; gap: 3px 6px; }
   .library-card-meta span + span::before { display: none; }
   .library-section-heading > a { white-space: nowrap; }
-  .dossier-toolbar { gap: 5px; }
-  .dossier-toolbar > :is(button, a), .dossier-toolbar summary { padding-inline: 7px; font-size: .79rem; }
+  .dossier-toolbar { gap: 8px; align-items: stretch; }
+  .dossier-toolbar > :is(button, a, details) { flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .dossier-toolbar > :is(button, a), .dossier-toolbar summary {
+    padding-inline: 6px;
+    font-size: .82rem;
+    justify-content: center;
+    text-align: center;
+  }
+  .dossier-toolbar summary { width: 100%; }
+  .dossier-toolbar > :is(details[open], [data-back-results]) { flex-basis: 100%; }
+  .dossier-toolbar .dossier-tags a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -805,10 +814,22 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   outline-offset: -3px;
   container-type: size;
 }
-.viewer-frame { flex: none; margin: auto; width: 100%; }
-.viewer-frame img { display: block; width: 100%; height: 100cqh; object-fit: contain; }
-.zoomed .viewer-frame { width: 200%; }
-.zoomed .viewer-frame img { height: 200cqh; }
+/* Bound scrollable space to the image, excluding the letterbox margins. */
+.viewer-frame {
+  --fit: min(100cqw, 150cqh);
+  flex: none;
+  margin: auto;
+  width: var(--fit);
+  aspect-ratio: 3 / 2;
+}
+.image-viewer[data-panel="0"] .viewer-frame { --fit: min(100cqw, 320cqh); aspect-ratio: 16 / 5; }
+.viewer-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.image-viewer:not(.zoomed) .viewer-stage { overflow: clip; }
+.image-viewer:not(.zoomed) .viewer-frame { cursor: zoom-in; }
+.zoomed .viewer-frame { width: calc(2 * var(--fit)); }
+.zoomed .viewer-stage { cursor: grab; }
+.zoomed .viewer-stage:active { cursor: grabbing; }
+.image-viewer footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .image-viewer[data-panel]:not([data-panel="0"]) .viewer-frame {
   width: min(100cqw, 100cqh);
   aspect-ratio: 1;
@@ -828,6 +849,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .image-viewer[data-panel="3"] img { transform: translateX(-54.6%); }
 @media (max-width: 600px) {
   .image-viewer { width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+  .image-viewer.zoomed:not([data-panel]) .viewer-frame { width: clamp(2 * var(--fit), 150cqh, 3 * var(--fit)); }
   .image-viewer :is(header, footer), .viewer-tools:not([hidden]) { padding: .6rem; gap: .35rem; }
   .image-viewer header strong { font-size: 1rem; }
   .image-viewer button { font-size: .8rem; padding-inline: .45rem; }
@@ -835,6 +857,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   .image-viewer footer { align-items: start; font-size: .82rem; padding-bottom: max(.8rem, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .image-viewer button { transition: color .15s ease, background-color .15s ease, border-color .15s ease; }
   .image-viewer[open], .atlas-route:target { animation: appear .24s ease-out; }
   @keyframes appear { from { opacity: .35; transform: translateY(6px); } }
 }
