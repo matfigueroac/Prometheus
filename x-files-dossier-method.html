@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>X Files Dossier Method</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -59,6 +67,7 @@
       <p class="dossier-standfirst">Use a worked example from Cydonia to trace a claim from an orbital image to its source, compare interpretations and ask what observation could settle the question.</p>
       <div class="note-stats dossier-stats"><span>Updated: Jun 21, 2026</span>
               <span>1 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/x-files-dossier-method.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/x-files-dossier-method-thumb.jpg">
@@ -81,11 +90,13 @@
 <h2 id="purpose">Purpose</h2>
 <p>Start with a specific claim. Find the earliest source available, describe what you can observe and record what would change your interpretation.</p>
 <h2 id="dossier-fields">Dossier fields</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The Cydonia example starts with a feature that readers can locate in the original images.</div><!-- /evidence -->
 <p>Use these fields when creating or upgrading notes:</p>
 <ul><li><strong>Claim / object of study</strong>: what is being examined, not what must be believed.</li><li><strong>What the source actually says</strong>: concrete statements, dates, quotes, images, transcripts or documents.</li><li><strong>Evidence type</strong>: primary document, peer-reviewed paper, official statement, transcript, media analysis, folklore, testimony, speculation.</li><li><strong>Source quality</strong>: primary, secondary, tertiary, aggregator, unknown, or mixed.</li><li><strong>Critical reading</strong>: mundane explanations, methodological weaknesses, bias, uncertainty and counter-evidence.</li><li><strong>Why it matters</strong>: how it connects to UAP, intelligence archives, Mars, ancient civilizations, liminal media or other X Files lanes.</li><li><strong>Open questions</strong>: what needs verification, comparison or future research.</li><li><strong>Related notes</strong>: other dossiers that offer a contrasting example or additional evidence.</li></ul>
 <h2 id="evidence-ladder">Evidence ladder</h2>
 <ol><li>Primary documents, official datasets, original images, transcripts, papers.</li><li>Reputable secondary analysis with citations.</li><li>Interviews, podcasts and long-form expert claims.</li><li>Aggregators and watchlists.</li><li>Speculation, symbolic interpretation, folklore or internet culture.</li></ol>
 <h2 id="publishing-rule">Publishing rule</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>A proposed origin for the feature should include a prediction that another observation could test.</div><!-- /evidence -->
 <p>The public dossiers are drawn from the Prometheus research notebook. Check the source section for provenance and use the original record when quoting or citing a claim.</p>
 <h2 id="template">Worked example: the face on Mars</h2>
 <p>Here is how the archive’s fields apply to one photograph.</p>
@@ -100,6 +111,7 @@
 <h3 id="source-quality">Source quality</h3>
 <p>Identify the spacecraft, observation date and image processing. Two versions of one observation share the same underlying data.</p>
 <h3 id="critical-reading">Critical reading</h3>
+<!-- trail stop --><nav class="trail-stop" aria-label="Evidence trail" data-stop="What the shadow can explain"><a href="x-files.html#trail-cydonia">Cydonia in two exposures</a><small>Step 3 of 3</small><strong>What would count as evidence of carving?</strong><div><a href="face-on-mars-official-image-reanalysis.html#what-the-official-reanalysis-shows">← Previous</a><a href="x-files.html#evidence-trails">All trails →</a></div></nav><!-- /trail stop -->
 <p>Compare the ridge and its shadow across the panels. Which apparent features persist when the illumination changes?</p>
 <h3 id="why-it-matters-within-x-files">Why it matters within X Files</h3>
 <p>The case offers a way to examine other photographs whose subjects are difficult to recognize.</p>
@@ -184,6 +196,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

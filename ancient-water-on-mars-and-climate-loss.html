@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ancient Water on Mars and Climate Loss</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,8 +65,9 @@
       <div class="dossier-kicker">Dossier <a href="topic-mars.html">Mars</a></div>
       <h1 id="ancient-water-on-mars-and-climate-loss">Ancient Water on Mars and Climate Loss</h1>
       <p class="dossier-standfirst">Trace the evidence for ancient water on Mars through rover observations and NASA research. The dossier connects past lakes and rivers to the mechanisms that may have changed the planet’s climate.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>4 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/ancient-water-on-mars-and-climate-loss.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/ancient-water-on-mars-and-climate-loss-thumb.jpg">
@@ -78,8 +87,10 @@
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>This is the baseline note for the Mars package to answer a simple but central question: <strong>what part of the story about a habitable ancient Mars is supported by strong science</strong>. The NASA sources used here do not talk about ruins, artificial canals or civilizations. They talk about a planet that once had liquid water, more favorable chemistry, and a climate evolution that ended up degrading that surface habitability.</p>
+<p>A mineral in a rock and an atom escaping into space tell different parts of the story of water on Mars. Compare the evidence from two missions.</p>
+<p><a href="https://science.nasa.gov/solar-system/planets/mars/nasa-new-insights-into-how-mars-became-uninhabitable/">NASA · Curiosity at Gale crater</a> examines carbonates that formed under earlier climate conditions. <a href="https://science.nasa.gov/missions/maven/nasas-maven-makes-first-observation-of-atmospheric-sputtering-at-mars/">NASA · MAVEN and atmospheric escape</a> describes how energetic particles knock atoms out of the upper atmosphere, a process called sputtering. The first record helps reconstruct local conditions. The second shows a mechanism that can change a planet’s atmosphere over time.</p>
 <h2 id="what-the-sources-actually-contain">What the sources actually contain</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Curiosity measured carbonates at Gale crater. MAVEN observed particles escaping the atmosphere.</div><!-- /evidence -->
 <ul><li>NASA&#x27;s official overview of today&#x27;s Mars and its climate history</li><li>synthesis of evidence of past water on the surface</li><li>context on atmospheric loss, cooling and profound environmental change</li><li>recent results linked to Curiosity on carbonates and evaporation/salinity/wet-dry cycles scenarios</li></ul>
 <h2 id="useful-thesis-of-this-note">Useful thesis of this note</h2>
 <p>The strong statement is not <code>Mars was Earth 2.0</code>, but something more precise:</p>
@@ -95,6 +106,7 @@
 <h3 id="3-the-central-problem-is-the-loss-of-surface-habitability">3) The central problem is the loss of surface habitability</h3>
 <p>The recent results don&#x27;t just matter because they show minerals: they matter because they help reconstruct <strong>how</strong> a potentially wetter environment ended up becoming unviable for stable surface water.</p>
 <h2 id="climate-loss-mechanisms-that-matter-here">Climate loss mechanisms that matter here</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>How much each escape process contributed to long-term drying depends on models of the earlier atmosphere.</div><!-- /evidence -->
 <h3 id="atmospheric-loss">Atmospheric loss</h3>
 <p>A weaker atmosphere reduces pressure and ability to hold stable liquid water.</p>
 <h3 id="planetary-cooling">Planetary cooling</h3>
@@ -109,7 +121,7 @@
 <h2 id="what-this-note-does-allow-us-to-say">What this note does allow us to say</h2>
 <ul><li>Ancient Mars had much more favorable environments than today&#x27;s</li><li>there was surface liquid water and relevant hydrological processes</li><li>Martian climate loss is a serious and active scientific problem</li><li>The search for past life has a rational basis</li></ul>
 <h2 id="what-this-note-does-not-allow-to-say">What this note does not allow to say</h2>
-<ul><li>that there was a global ocean already proven without discussion</li><li>that there was martian civilization</li><li>that any structure apparent in images is artificial</li><li>that <code>past habitability</code> is equivalent to <code>vida demostrada</code></li></ul>
+<ul><li>that there was a global ocean already proven without discussion</li><li>that there was martian civilization</li><li>that any structure apparent in images is artificial</li><li>that <code>past habitability</code> is equivalent to <code>confirmed life</code></li></ul>
 <h2 id="relationship-with-the-martian-myth">Relationship with the Martian myth</h2>
 <p>This note serves as an antidote to two opposing errors:</p>
 <p>1. <strong>simplistic skeptical error</strong>: believing that everything related to ancient Mars is pure folklore</p>
@@ -124,7 +136,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p>This entry cites the archive notebook. Follow the linked dossiers for further context.</p><p class="dossier-source-path">Obsidian note · <code>resources/ancient-water-on-mars-and-climate-loss.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://science.nasa.gov/solar-system/planets/mars/nasa-new-insights-into-how-mars-became-uninhabitable/">NASA · Curiosity at Gale crater</a></p><p><a href="https://science.nasa.gov/missions/maven/nasas-maven-makes-first-observation-of-atmospheric-sputtering-at-mars/">NASA · MAVEN and atmospheric escape</a></p><p class="dossier-source-path">Obsidian note · <code>resources/ancient-water-on-mars-and-climate-loss.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -151,7 +163,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Trace the evidence for ancient water on Mars through rover observations and NASA research. The dossier connects past lakes and rivers to the mechanisms that may have changed the planet’s climate.</p></div><div><span>Evidence type</span><p>resource</p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
+      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Trace the evidence for ancient water on Mars through rover observations and NASA research. The dossier connects past lakes and rivers to the mechanisms that may have changed the planet’s climate.</p></div><div><span>Evidence type</span><p>resource</p></div><div><span>Source quality</span><p>Rover samples and measurements from orbit answer different questions. Neither fixes the extent of an ancient ocean.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -170,7 +182,7 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>19</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>23</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>13</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>802</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>18</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>23</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>15</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>796</b></div></div>
     </div>
 
 
@@ -196,6 +208,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

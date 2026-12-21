@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ancient Ocean on Mars: Evidence vs Open Debate</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,8 +65,9 @@
       <div class="dossier-kicker">Dossier <a href="topic-mars.html">Mars</a></div>
       <h1 id="ancient-ocean-on-mars-evidence-vs-open-debate">Ancient Ocean on Mars: Evidence vs Open Debate</h1>
       <p class="dossier-standfirst">Could an ocean once have occupied Mars’s northern lowlands? This dossier reviews what supports the hypothesis and which parts of the shoreline and climate story are still debated.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>4 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/ancient-ocean-on-mars-evidence-vs-open-debate.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/ancient-ocean-on-mars-evidence-vs-open-debate-thumb.jpg">
@@ -78,10 +87,13 @@
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>This dossier examines the possibility that an <strong>ancient ocean covered part of Mars’s northern hemisphere</strong>. The real interest of the paper and the Caltech summary is that they try to strengthen the hypothesis with a more robust geomorphological signature than the old isolated coastlines: a topographic band comparable to a continental shelf or <code>bathtub ring</code>.</p>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The topographic survey measures a broad band of flatter terrain in the northern lowlands.</div><!-- /evidence -->
+<p>If a shoreline erodes, could the shape of a continental shelf survive? Researchers looked for a broad, relatively flat band around the northern lowlands of Mars. A band is easier to trace across a battered landscape than a single line at the water’s edge.</p>
+<p>In <a href="https://authors.library.caltech.edu/records/jz06h-84n85">Caltech · Identifying the topographic signature of early Martian oceans</a>, the proposed shelf lies between roughly −3,800 and −1,800 metres in elevation. Those numbers locate terrain relative to a reference level. Subtracting them would give the range of elevations, not the depth of an ocean.</p>
 <h2 id="what-this-font-pack-actually-contains">What the sources cover</h2>
 <ul><li>paper in <em>Nature</em> focused on Martian topography and paleogeography</li><li>Caltech institutional brief explaining why the new signal matters</li><li>reinterpretation of the old Martian shorelines debate</li><li>connection between that broad signal and other markers such as deltas or ancient river networks</li></ul>
 <h2 id="the-strong-idea-of-the-paper">The paper’s central idea</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The proposed ocean depends on interpreting that band as the remains of a continental shelf.</div><!-- /evidence -->
 <p>The important conceptual change is this:</p>
 <ul><li>Before, much of the debate depended on detecting <strong>individual shorelines</strong> that were difficult to reconcile</li><li>the focus now shifts to a <strong>regional topographic band</strong> more compatible with an ancient continental shelf/oceanic edge</li></ul>
 <p>That matters because it reduces dependence on a perfect, continuous coastline on a planet that later suffered deformation, erosion, volcanism and impacts.</p>
@@ -114,7 +126,7 @@
 <h3 id="the-most-solid">The most solid</h3>
 <ul><li>The discussion is no longer whether Mars could have had water at all.</li><li>The oceanic hypothesis has more serious support than it did years ago.</li><li>the debate is strong enough to deserve its own node within the wiki</li></ul>
 <h3 id="the-easiest-thing-to-overextend">The easiest thing to overextend</h3>
-<ul><li>convert <code>signature compatible with an ocean</code> to <code>proven global ocean</code></li><li>convert <code>potencial de habitabilidad</code> to <code>vida compleja</code></li><li>convert <code>rich hydrological history</code> to <code>architectural Mars</code></li></ul>
+<ul><li>convert <code>signature compatible with an ocean</code> to <code>proven global ocean</code></li><li>convert <code>potential habitability</code> to <code>complex life</code></li><li>convert <code>rich hydrological history</code> to <code>architectural Mars</code></li></ul>
 <h2 id="relationship-to-other-package-notes">Relationship to other package notes</h2>
 <ul><li><a href="ancient-water-on-mars-and-climate-loss.html">Ancient Water on Mars and Climate Loss</a> sets the general climatic basis</li><li><a href="mars-canals-schiaparelli-lowell-and-the-interpretive-error.html">Mars Canals: Schiaparelli, Lowell, and the Interpretive Error</a> shows how poor reading can be culturally deformed</li><li><a href="face-on-mars-official-image-reanalysis.html">Face on Mars: Official Image Reanalysis</a> serves as a contrast to visual pareidolia</li><li><a href="mars-x-files-anomalies-vs-official-readings.html">Mars X Files: Anomalies vs Official Readings</a> is the bridge node that decides what remains on the science side, what remains on the anomaly side, and what remains on the myth side.</li></ul>
 <h2 id="operating-rule">Operating rule</h2>
@@ -127,7 +139,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p>This entry cites the archive notebook. Follow the linked dossiers for further context.</p><p class="dossier-source-path">Obsidian note · <code>resources/ancient-ocean-on-mars-evidence-vs-open-debate.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://authors.library.caltech.edu/records/jz06h-84n85">Caltech · Identifying the topographic signature of early Martian oceans</a></p><p class="dossier-source-path">Obsidian note · <code>resources/ancient-ocean-on-mars-evidence-vs-open-debate.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -154,7 +166,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Could an ocean once have occupied Mars’s northern lowlands? This dossier reviews what supports the hypothesis and which parts of the shoreline and climate story are still debated.</p></div><div><span>Evidence type</span><p>paper / research literature</p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
+      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Could an ocean once have occupied Mars’s northern lowlands? This dossier reviews what supports the hypothesis and which parts of the shoreline and climate story are still debated.</p></div><div><span>Evidence type</span><p>paper / research literature</p></div><div><span>Source quality</span><p>The proposed shelf is a geological interpretation. Its shape alone cannot establish how long water persisted.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -173,7 +185,7 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>21</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>23</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>11</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>796</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>20</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>23</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>12</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>780</b></div></div>
     </div>
 
 
@@ -199,6 +211,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

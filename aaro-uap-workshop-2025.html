@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AARO UAP Workshop Paper (2025)</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -56,9 +64,10 @@
     <div class="dossier-heading">
       <div class="dossier-kicker">Dossier <a href="topic-uap.html">UFO / UAP</a></div>
       <h1 id="aaro-uap-workshop-paper-2025">AARO UAP Workshop Paper (2025)</h1>
-      <p class="dossier-standfirst">An entry point to AARO’s 2025 UAP workshop paper. The dossier records the official reference and its access status so readers can distinguish the documented citation from conclusions still to verify.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <p class="dossier-standfirst">How can three reports describe a single observation? AARO’s 2025 workshop shows why timestamps, translations and the original witness account matter when comparing UAP reports.</p>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>2 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="testimony" href="#evidence-testimony" aria-label="Testimony · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/aaro-uap-workshop-2025.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/aaro-uap-workshop-2025-thumb.jpg">
@@ -68,43 +77,43 @@
   <div class="dossier-toolbar" aria-label="Reading tools">
     <button id="reading-mode-toggle" type="button">Reading mode</button>
     <a href="#dossier-sources">Sources and citations <span aria-hidden="true">↘</span></a>
-    <details class="dossier-tags-menu"><summary>Tags</summary><div class="dossier-tags"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=uap">uap</a> <a href="search.html?q=aaro">aaro</a> <a href="search.html?q=paper">paper</a> <a href="search.html?q=government">government</a> <a href="search.html?q=unresolved">unresolved</a></div></details>
+    <details class="dossier-tags-menu"><summary>Tags</summary><div class="dossier-tags"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=uap">uap</a> <a href="search.html?q=aaro">aaro</a> <a href="search.html?q=paper">paper</a> <a href="search.html?q=government">government</a> <a href="search.html?q=metadata">metadata</a></div></details>
   </div>
-  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#what-does-it-represent">What does it represent?</a><a href="#actual-access-status">Actual access status</a><a href="#why-does-it-matter-even-if-it-s-blocked">Why does it matter even if it&#x27;s blocked?</a><a href="#correct-use-of-this-note">Correct use of this note</a><a href="#next-improvement-criterion">Next improvement criterion</a><a href="#fountain">Source</a><a href="#related">Related</a></nav></details>
+  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#what-does-it-represent">Who convened the workshop?</a><a href="#actual-access-status">Where to start in the paper</a><a href="#why-does-it-matter-even-if-it-s-blocked">What gets lost between reports?</a><a href="#correct-use-of-this-note">Worked example · one light, three records</a><a href="#next-improvement-criterion">What would change the count?</a><a href="#fountain">Source</a><a href="#related">Related</a></nav></details>
   <div class="dossier-layout">
     <aside class="dossier-outline">
-      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#what-does-it-represent">What does it represent?</a><a href="#actual-access-status">Actual access status</a><a href="#why-does-it-matter-even-if-it-s-blocked">Why does it matter even if it&#x27;s blocked?</a><a href="#correct-use-of-this-note">Correct use of this note</a><a href="#next-improvement-criterion">Next improvement criterion</a><a href="#fountain">Source</a><a href="#related">Related</a></nav>
+      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#what-does-it-represent">Who convened the workshop?</a><a href="#actual-access-status">Where to start in the paper</a><a href="#why-does-it-matter-even-if-it-s-blocked">What gets lost between reports?</a><a href="#correct-use-of-this-note">Worked example · one light, three records</a><a href="#next-improvement-criterion">What would change the count?</a><a href="#fountain">Source</a><a href="#related">Related</a></nav>
     </aside>
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>This note still does not contain the complete content of the paper, but it is no longer a simple placeholder. Within the vault, its function is to preserve a recent official AARO reference and make clear why it might matter: any workshop paper issued by the institutional body that centralizes the UAP topic in the US serves as an anchor to compare official discourse, technical language, methodological limits and public narrative.</p>
-<h2 id="what-does-it-represent">What does it represent?</h2>
-<ul><li>an official document associated with AARO</li><li>a potential primary source for institutional UAP monitoring</li><li>a document triage node while the PDF remains blocked from this environment</li></ul>
-<h2 id="actual-access-status">Actual access status</h2>
-<ul><li>the official URL is preserved</li><li>from this environment the PDF download returns <code>HTTP 403 Access Denied</code></li><li>no full text recovered yet</li><li>It is not appropriate to invent content or attribute specific conclusions without access to the paper.</li></ul>
-<h2 id="why-does-it-matter-even-if-it-s-blocked">Why does it matter even if it&#x27;s blocked?</h2>
-<h3 id="1-institutional-value">1. Institutional value</h3>
-<p>AARO is not just any source within the UAP topic. It is one of the most relevant official nodes for:</p>
-<ul><li>government language on UAP</li><li>classification and reporting criteria</li><li>risk framing, sensors, aviation and defense</li><li>separation between explained, unresolved cases and extraordinary claims</li></ul>
-<h3 id="2-comparative-value">2. Comparative value</h3>
-<p>When this paper can be recovered, it will be useful to compare it with:</p>
-<ul><li><a href="uap-nuclear-sites-peer-reviewed-validation.html">Palomar sky plates, nuclear tests and UAP reports</a></li><li>future notes DoD/AARO/NASA/Congress</li><li>the contrast between cautious official narrative and more speculative X Files ecosystem</li></ul>
-<h3 id="3-archival-value">3. Archival value</h3>
-<p>Even if you don&#x27;t deliver content today, keeping the exact link avoids losing:</p>
-<ul><li>the stable reference of the document</li><li>the temporal context <code>2025</code></li><li>the ability to retry from an unblocked source</li></ul>
-<h2 id="correct-use-of-this-note">Correct use of this note</h2>
-<h3 id="yes-use-it-for">Yes use it for</h3>
-<ul><li>trace an official source pending</li><li>sustain thematic navigation within the UAP/government axis</li><li>leave an explicit future enrichment queue</li></ul>
-<h3 id="do-not-use-it-for">Do not use it for</h3>
-<ul><li>support specific claims about workshop findings</li><li>attribute unread results, metrics or conclusions</li><li>mix its existence with validation of strong UAP hypotheses</li></ul>
-<h2 id="next-improvement-criterion">Next improvement criterion</h2>
-<p>This note should move to a more mature state only when at least one of these conditions occurs:</p>
-<p>1. you get the full PDF</p>
-<p>2. mirror, copy or reliable capture appears</p>
-<p>3. access to richer metadata of the workshop or a verifiable official summary</p>
+<p>How many witnesses are behind ten reports of the same light? One account can appear in a flight log, a news story and several social posts. Counting each appearance as an independent observation can make a single sighting look like a cluster.</p>
+<p>That problem runs through <em>2025 UAP Workshop: Narrative Data, Infrastructures, and Analysis</em>. The workshop brought together 40 participants from government, universities and independent research to examine how reports of unidentified anomalous phenomena are collected and compared.</p>
+<h2 id="what-does-it-represent">Who convened the workshop?</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The workshop took place in August 2025. The February 2026 date on the cover records clearance for release.</div><!-- /evidence -->
+<p>The All-domain Anomaly Resolution Office (AARO) sponsored the workshop with Associated Universities, Inc. (AUI). The meeting took place on <strong>5–6 August 2025</strong>. The cover records clearance for public release on <strong>11 February 2026</strong> under reference <code>26-P-0344</code>.</p>
+<h2 id="actual-access-status">Where to start in the paper</h2>
+<p>Read the <a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf#page=3">Executive summary (PDF, p. 3)</a> for the range of reporting systems. The <a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf#page=5">Workshop format (PDF, p. 5)</a> describes three areas of work covering access to records, interpretation at scale, and cleaning and linking data.</p>
+<h2 id="why-does-it-matter-even-if-it-s-blocked">What gets lost between reports?</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-testimony" data-evidence="testimony" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>A witness can describe how a light appeared to move. Identifying its source takes further evidence.</div><!-- /evidence -->
+<h3 id="1-institutional-value">Access and context</h3>
+<p>A pilot’s log may preserve time and location while a public retelling drops both. Classification rules and retention policies shape which accounts survive and who can see them.</p>
+<h3 id="2-comparative-value">Time and location</h3>
+<p>To compare a witness account with a photograph, check the time zone, viewing direction and uncertainty in the reported time. Try that exercise with the <a href="uap-nuclear-sites-peer-reviewed-validation.html">Palomar sky plates and UAP reports</a>. A shared calendar date leaves a large window for coincidence.</p>
+<h3 id="3-archival-value">Provenance</h3>
+<p>Keep the original wording alongside translations and standardized fields. A later reader should be able to tell whether “hovering” came from the witness, a translator or an analyst.</p>
+<h2 id="correct-use-of-this-note">Worked example · one light, three records</h2>
+<p>Imagine a pilot files a report, a newspaper quotes it and a third person posts the clipping. This hypothetical example illustrates how to keep the count honest.</p>
+<dl class="study-comparison"><div><dt>Flight log</dt><dd>One firsthand account. Record when the pilot saw the light and when the entry was filed.</dd></div><div><dt>Newspaper</dt><dd>One retelling. Trace the quotation to the flight log and flag any added details.</dd></div><div><dt>Repost</dt><dd>One copy. Keep its publication time separate from the time of observation.</dd></div></dl>
+<h3 id="yes-use-it-for">What the count supports</h3>
+<p>Three records preserve one known witness account. The copies help trace how the story spread.</p>
+<h3 id="do-not-use-it-for">What remains unknown</h3>
+<p>The source chain alone cannot identify the light. The workshop paper discusses reporting methods and offers no verdict on this example.</p>
+<h2 id="next-improvement-criterion">What would change the count?</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Two matching accounts may share a source. Check whether either observer had already seen the other report.</div><!-- /evidence -->
+<p>A second observer’s original log could add independent evidence. Check when it was written and whether the observer had already seen the first account.</p>
 <h2 id="fountain">Source</h2>
-<ul><li>Official PDF: <a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf">AARO source</a></li><li>local reference: <span class="archive-filename">aaro-2025-uap-workshop-paper.txt <small>(not published here)</small></span></li></ul>
+<p><a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf#page=1">AARO workshop paper · cover (PDF, p. 1)</a>. If your PDF viewer ignores page links, open pages 3 and 5 manually. Some networks restrict access to the AARO site.</p>
 <h2 id="related">Related</h2>
 <p><a href="x-files.html">Research map</a> <a href="index.html">Archive home</a> <a href="uap-nuclear-sites-peer-reviewed-validation.html">Palomar sky plates, nuclear tests and UAP reports</a></p></section>
       <nav class="dossier-neighbors" aria-label="More in this topic"><a rel="next" href="latest-ufo-sightings-watch.html"><small>Next dossier</small><strong>Latest UFO Sightings watch</strong></a></nav>
@@ -112,7 +121,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p><a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf" target="_blank" rel="noopener">Read the cited source ↗</a></p><p class="dossier-source-path">Obsidian note · <code>resources/aaro-uap-workshop-2025.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf#page=3">Executive summary (PDF, p. 3)</a></p><p><a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf#page=5">Workshop format (PDF, p. 5)</a></p><p><a href="https://www.aaro.mil/Portals/136/PDFs/Information%20Papers/2025_UAP_Workshop_Paper.pdf#page=1">AARO workshop paper · cover (PDF, p. 1)</a></p><p class="dossier-source-path">Obsidian note · <code>resources/aaro-uap-workshop-2025.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -139,7 +148,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>An entry point to AARO’s 2025 UAP workshop paper. The dossier records the official reference and its access status so readers can distinguish the documented citation from conclusions still to verify.</p></div><div><span>Evidence type</span><p>paper / research literature</p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Open questions</span><p><a href="#next-improvement-criterion">Next improvement criterion</a></p></div></div>
+      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>How can three reports describe a single observation? AARO’s 2025 workshop shows why timestamps, translations and the original witness account matter when comparing UAP reports.</p></div><div><span>Evidence type</span><p>Workshop report</p></div><div><span>Source quality</span><p>The workshop report documents methods and proposals. It does not resolve individual sightings.</p></div><div><span>Open questions</span><p><a href="#next-improvement-criterion">What would change the count?</a></p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -152,13 +161,13 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Explore connected tags</strong></div>
-      <nav class="tag-tree" aria-label="Explore connected tags"><div class="tag-root"><a href="topic-uap.html">UFO / UAP</a></div><div class="tag-branches"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=uap">uap</a> <a href="search.html?q=aaro">aaro</a> <a href="search.html?q=paper">paper</a> <a href="search.html?q=government">government</a> <a href="search.html?q=unresolved">unresolved</a></div></nav>
+      <nav class="tag-tree" aria-label="Explore connected tags"><div class="tag-root"><a href="topic-uap.html">UFO / UAP</a></div><div class="tag-branches"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=uap">uap</a> <a href="search.html?q=aaro">aaro</a> <a href="search.html?q=paper">paper</a> <a href="search.html?q=government">government</a> <a href="search.html?q=metadata">metadata</a></div></nav>
     </div>
 
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>14</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>25</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>7</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>419</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>13</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>0</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>7</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>470</b></div></div>
     </div>
 
 
@@ -184,6 +193,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

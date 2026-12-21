@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cydonia: Martian Mystery Region</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,8 +65,9 @@
       <div class="dossier-kicker">Dossier <a href="topic-mars.html">Mars</a></div>
       <h1 id="cydonia-martian-mystery-region">Cydonia: Martian Mystery Region</h1>
       <p class="dossier-standfirst">Explore the geology of Cydonia alongside the history of the Face on Mars. The dossier ties orbital imagery to terrain, ice and climate while tracing the region’s reputation as a mystery.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>4 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="hypothesis" href="#evidence-hypothesis" aria-label="Hypothesis · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/cydonia-martian-mystery-region.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/cydonia-martian-mystery-region-thumb.jpg">
@@ -70,31 +79,32 @@
     <a href="#dossier-sources">Sources and citations <span aria-hidden="true">↘</span></a>
     <details class="dossier-tags-menu"><summary>Tags</summary><div class="dossier-tags"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=mars">mars</a> <a href="search.html?q=cydonia">cydonia</a> <a href="search.html?q=nasa">nasa</a> <a href="search.html?q=theories">theories</a> <a href="search.html?q=anomalies">anomalies</a></div></details>
   </div>
-  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#what-does-the-source-actually-contain">What does the source actually contain?</a><a href="#why-it-matters-within-x-files">Why it matters within X Files</a><a href="#useful-metadata">Useful metadata</a><a href="#what-scientific-stories-does-the-fountain-cross">What scientific stories does the fountain cross</a><a href="#useful-cydonia-case-structure">Useful Cydonia Case Structure</a><a href="#main-claims-of-the-source">Main claims of the source</a><a href="#what-makes-cydonia-such-a-powerful-case">What makes Cydonia such a powerful case?</a><a href="#critical-reading">Critical reading</a><a href="#how-to-use-this-note-on-the-wiki">How to use this note on the wiki</a><a href="#related">Related</a></nav></details>
+  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#what-does-the-source-actually-contain">What does the source actually contain?</a><a href="#why-it-matters-within-x-files">Why it matters within X Files</a><a href="#useful-metadata">Useful metadata</a><a href="#what-scientific-stories-does-the-fountain-cross">What the images reveal about the terrain</a><a href="#useful-cydonia-case-structure">Useful Cydonia Case Structure</a><a href="#main-claims-of-the-source">Main claims of the source</a><a href="#what-makes-cydonia-such-a-powerful-case">What makes Cydonia such a powerful case?</a><a href="#critical-reading">Critical reading</a><a href="#how-to-use-this-note-on-the-wiki">How to use this note on the wiki</a><a href="#related">Related</a></nav></details>
   <div class="dossier-layout">
     <aside class="dossier-outline">
-      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#what-does-the-source-actually-contain">What does the source actually contain?</a><a href="#why-it-matters-within-x-files">Why it matters within X Files</a><a href="#useful-metadata">Useful metadata</a><a href="#what-scientific-stories-does-the-fountain-cross">What scientific stories does the fountain cross</a><a href="#useful-cydonia-case-structure">Useful Cydonia Case Structure</a><a href="#main-claims-of-the-source">Main claims of the source</a><a href="#what-makes-cydonia-such-a-powerful-case">What makes Cydonia such a powerful case?</a><a href="#critical-reading">Critical reading</a><a href="#how-to-use-this-note-on-the-wiki">How to use this note on the wiki</a><a href="#related">Related</a></nav>
+      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#what-does-the-source-actually-contain">What does the source actually contain?</a><a href="#why-it-matters-within-x-files">Why it matters within X Files</a><a href="#useful-metadata">Useful metadata</a><a href="#what-scientific-stories-does-the-fountain-cross">What the images reveal about the terrain</a><a href="#useful-cydonia-case-structure">Useful Cydonia Case Structure</a><a href="#main-claims-of-the-source">Main claims of the source</a><a href="#what-makes-cydonia-such-a-powerful-case">What makes Cydonia such a powerful case?</a><a href="#critical-reading">Critical reading</a><a href="#how-to-use-this-note-on-the-wiki">How to use this note on the wiki</a><a href="#related">Related</a></nav>
     </aside>
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>Cydonia is one of the most useful regions in the entire Mars folder because it concentrates two stories at the same time: a real scientific story about Martian geology, ice, and climate; and a cultural history about the <code>Face on Mars</code>, apparent ruins and lost civilizations. The strength of this note is in treating Cydonia not as evidence of architecture, but as a point of collision between real landscape and human imagination.</p>
+<p>The famous “Face” sits among many flat-topped hills in Cydonia. Start with the wide view in <a href="https://www.esa.int/articles/about-us/directorates/science/mars-express/cydonia-the-face-on-mars">ESA · Cydonia through Mars Express</a>, taken on 22 July 2006. Find the mesa before opening its close-up. Compare its edges with adjacent hills and follow the shadows across the slopes. Which features still look unusual when the surrounding landscape is visible?</p>
 <h2 id="what-does-the-source-actually-contain">What does the source actually contain?</h2>
 <p>The THEMIS/Mars Odyssey page is not written to debate conspiracies, but to describe Cydonia as a geological transition region between the cratered highlands and the northern lowlands. The text highlights:</p>
 <ul><li>the dichotomy between martian highlands and lowlands</li><li>the presence of eroded mesas, craters and relatively smooth terrain between them</li><li>instrumental evidence of hydrogen compatible with ice or water in the subsurface</li><li>long-term climate processes, including Martian ice ages</li><li>geomorphological explanations for striking features, including the famous <code>Face</code></li></ul>
 <h2 id="why-it-matters-within-x-files">Why it matters within X Files</h2>
 <ul><li>It is the most useful official node to bring down the myth of Cydonia</li><li>shows that a place can be scientifically fascinating without needing artificialistic hypotheses</li><li>serves as a direct counterpart to <a href="face-on-mars-official-image-reanalysis.html">Face on Mars: Official Image Reanalysis</a></li><li>allows connecting Martian folklore with serious discussion about past habitability, ice and erosion</li></ul>
 <h2 id="useful-metadata">Useful metadata</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The image mosaic fixes the location and scale of the terrain around the mesa.</div><!-- /evidence -->
 <div class="table-scroll" role="region" aria-labelledby="useful-metadata" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">Data</th></tr></thead><tbody>
 <tr><td>Region</td><td>Cydonia Mensae</td></tr>
 <tr><td>Context</td><td>transition between Arabia Terra and the northern lowlands</td></tr>
-<tr><td>Operational source</td><td>THEMIS / Mars Odyssey feature page</td></tr>
+<tr><td>Operational source</td><td><a href="https://themis.mars.asu.edu/feature/42">Mars Odyssey · THEMIS mosaic of Cydonia</a></td></tr>
 <tr><td>Image coordinates</td><td><code>40.2°N, 350.2°E</code></td></tr>
 <tr><td>Reported image size</td><td><code>87.5 x 106.6 km</code></td></tr>
 <tr><td>Resolution reported</td><td><code>18 m</code></td></tr>
 <tr><td>Iconic trait</td><td><code>The Face</code></td></tr>
 </tbody></table></div>
-<h2 id="what-scientific-stories-does-the-fountain-cross">What scientific stories does the fountain cross</h2>
+<h2 id="what-scientific-stories-does-the-fountain-cross">What the images reveal about the terrain</h2>
 <h3 id="1-the-great-martian-dichotomy">1) The great Martian dichotomy</h3>
 <p>The note reminds us that Cydonia is right where one of the big geological questions about Mars becomes visible: why there is such a marked difference between high cratered lands and low northern plains. That question remains strong and is not fully resolved.</p>
 <h3 id="2-ice-water-in-the-subsoil">2) Ice/water in the subsoil</h3>
@@ -102,7 +112,7 @@
 <h3 id="3-mars-as-a-planet-with-climatic-cycles">3) Mars as a planet with climatic cycles</h3>
 <p>The page emphasizes that Mars also passes through <code>ice ages</code>, driven by orbital and inclination variations. That helps explain deposits rich in ice and dust, collapse of mantles and landforms.</p>
 <h3 id="4-the-face-as-an-eroded-table">4) The Face as an eroded table</h3>
-<p>The source is explicit: the Face is one of several eroded tables. The celebrity of the feature does not arise because it is geologically impossible, but because a specific image made it anthropomorphic.</p>
+<p>The source is explicit: the Face is one of several eroded mesas. The celebrity of the feature does not arise because it is geologically impossible, but because a specific image made it anthropomorphic.</p>
 <h2 id="useful-cydonia-case-structure">Useful Cydonia Case Structure</h2>
 <h3 id="block-a-transitional-landscape">Block A — transitional landscape</h3>
 <p>Cydonia does not appear as <code>archaeological site</code>, but as a geomorphological border. That context matters because many anomalistic readings eliminate the landscape and are left with only the rare object.</p>
@@ -121,14 +131,15 @@
 <h3 id="because-a-famous-image-colonized-everything-else">Because a famous image colonized everything else</h3>
 <p>The Face dragged Cydonia into a symbolic reading where every nearby feature can seem like a wall, pyramid, or avenue.</p>
 <h3 id="because-it-mixes-strong-science-with-open-narrative">Because it mixes strong science with open narrative</h3>
-<p>When a terrain is already scientifically strange, it is easier for the imaginary to scale from <code>interesante</code> to <code>artificial</code>.</p>
+<p>When a terrain is already scientifically strange, it is easier for the imaginary to scale from <code>interesting</code> to <code>artificial</code>.</p>
 <h2 id="critical-reading">Critical reading</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-hypothesis" data-evidence="hypothesis" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The sculpture claim predicts features that should persist when the lighting and viewing angle change.</div><!-- /evidence -->
 <h3 id="what-it-does-show">What it does show</h3>
 <ul><li>that Cydonia is a real and scientifically interesting region for geological and climatic reasons</li><li>that there are plausible and detailed natural explanations for the Face and other local features</li><li>that the folklore of Cydonia is based on a truly unique landscape, not on pure invention</li></ul>
 <h3 id="what-it-does-not-prove">What it does not prove</h3>
 <ul><li>that there are ruins, monuments or Martian urban planning</li><li>that the region&#x27;s visual singularity implies non-human intelligence</li><li>that a striking table suffices as evidence of artificial construction</li></ul>
 <h3 id="useful-interpretation">Useful interpretation</h3>
-<p>Cydonia should not be read as <code>prueba</code> or <code>desmentido total del imaginario marciano</code>. It should be read as the case where the complete mechanism is best seen:</p>
+<p>Cydonia should not be read as <code>proof</code> or <code>a dismissal of all Martian folklore</code>. It should be read as the case where the complete mechanism is best seen:</p>
 <p>1. geologically interesting terrain</p>
 <p>2. ambiguous image</p>
 <p>3. anthropomorphic reading</p>
@@ -143,7 +154,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p>This entry cites the archive notebook. Follow the linked dossiers for further context.</p><p class="dossier-source-path">Obsidian note · <code>resources/cydonia-martian-mystery-region.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://www.esa.int/articles/about-us/directorates/science/mars-express/cydonia-the-face-on-mars">ESA · Cydonia through Mars Express</a></p><p><a href="https://themis.mars.asu.edu/feature/42">Mars Odyssey · THEMIS mosaic of Cydonia</a></p><p class="dossier-source-path">Obsidian note · <code>resources/cydonia-martian-mystery-region.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -170,7 +181,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Explore the geology of Cydonia alongside the history of the Face on Mars. The dossier ties orbital imagery to terrain, ice and climate while tracing the region’s reputation as a mystery.</p></div><div><span>Evidence type</span><p><a href="#useful-metadata">View the evidence table</a></p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
+      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>Explore the geology of Cydonia alongside the history of the Face on Mars. The dossier ties orbital imagery to terrain, ice and climate while tracing the region’s reputation as a mystery.</p></div><div><span>Evidence type</span><p><a href="#useful-metadata">View the evidence table</a></p></div><div><span>Source quality</span><p>The regional image gives a comparison set for the isolated mesa. Its apparent expression depends on light and viewpoint.</p></div><div><span>Why it matters</span><p><a href="#why-it-matters-within-x-files">Why it matters within X Files</a></p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -189,7 +200,7 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>26</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>27</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>7</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>942</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>25</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>27</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>9</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>911</b></div></div>
     </div>
 
 
@@ -215,6 +226,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

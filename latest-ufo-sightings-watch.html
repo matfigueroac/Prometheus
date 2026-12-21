@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Latest UFO Sightings watch</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -59,6 +67,7 @@
       <p class="dossier-standfirst">A dated watchlist for UFO and UAP reports surfaced by a secondary aggregator. It records newly spotted leads and the checks needed before adding them to the archive.</p>
       <div class="note-stats dossier-stats"><span>Updated: Jun 20, 2026</span>
               <span>4 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="testimony" href="#evidence-testimony" aria-label="Testimony · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/latest-ufo-sightings-watch.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/latest-ufo-sightings-watch-thumb.jpg">
@@ -82,6 +91,7 @@
 <h2 id="critical-reading">Critical reading</h2>
 <ul><li>Useful source for narrative discovery and monitoring</li><li>do not treat as primary evidence</li><li>separate sightings, whistleblower claims, folklore, clickbait and coverage from real documents</li><li>prioritize posts connected to documents, historical incidents, identifiable witnesses or intersections with primary sources</li></ul>
 <h2 id="snapshot-inicial">Snapshot inicial</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The archive records which headlines appeared in the initial snapshot. Their publication is the fact being tracked.</div><!-- /evidence -->
 <p>Source local: <span class="archive-filename">latest-ufo-sightings-homepage-2026-04-17.txt <small>(not published here)</small></span></p>
 <p>Items visible when tracking starts:</p>
 <ul><li>Triangle UFO Formation Spooted During Thunderstorm Over Doha – March 25, 2026</li><li>New Details Emerge About Jimmy Carter’s Alleged 1977 UFO Briefing</li><li>Congressman Eric Burlison Questions Alleged Massive Overseas UAP Structure</li><li>VIDEO: Eyewitness Report UFO Triangle Captured on Night Vision in Northern California</li><li>Something Is Moving Under the Oceans – and Navies Know It</li><li>Another Whistleblower Claims Deeper Layers of UFO Secrecy Inside Intelligence Agencies</li><li>Spanish Soldiers Fired on a Tall Humanoid After a UFO Landed Near Their Base (1971)</li><li>An Area 51 Worker, an Underground Encounter, and the Question We Can’t Ignore</li><li>The Mantis Beings: Guardians, Overlords, or Earthly Teachers?</li><li>CIA Time Travel Secret: The Grays Are Future Humans</li></ul>
@@ -89,6 +99,7 @@
 <p>If new articles appear, briefly summarize them and highlight:</p>
 <ul><li>what seems like a useful sign</li><li>what does noise/recycling look like?</li><li>which ones are worth ingesting as their own note in X Files</li></ul>
 <h2 id="new-entries-detected">New entries detected</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-testimony" data-evidence="testimony" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The site relays accounts from other people. Follow the attribution before counting any report as an independent sighting.</div><!-- /evidence -->
 <p>Review 2026-04-20. Secondary discovery: useful for narrative monitoring, not as primary evidence.</p>
 <ul><li>Mantis Overlords: Ancient Aliens or Earth&#x27;s Hidden Rulers? — <a href="https://www.latest-ufo-sightings.net/2025/05/mantis-overlords-ancient-aliens-or-earths-hidden-rulers.html">latest-ufo-sightings.net</a> — <strong>noise</strong>: folklore / strong speculation without visible documentary anchor</li><li>BREAKING: UFO CRASHES in Colombia! Man Captures It on Video and Recovers Alien Object. You Have to See This! 👽🚨 #UFOSightings — <a href="https://www.latest-ufo-sightings.net/2025/04/breaking-ufo-crashes-in-colombia-man-captures-it-on-video-and-recovers-alien-object-you-have-to-see-this-%f0%9f%91%bd%f0%9f%9a%a8-ufosightings.html">latest-ufo-sightings.net</a> — <strong>review</strong>: possible specific media case; requires contrasting video and external coverage</li><li>Presidential Insider Reveals: “I Handled Real UFO Material” — Malmgren’s Stunning Confession — <a href="https://www.latest-ufo-sightings.net/2025/04/presidential-insider-reveals-i-handled-real-ufo-material-malmgrens-stunning-confession.html">latest-ufo-sightings.net</a> — <strong>useful sign</strong>: identifiable name and traceable claim; it is advisable to contrast with interviews / primary sources</li><li>Shapeshifters and Ancient Aliens: Unraveling Humanity’s Mysterious Origins — <a href="https://www.latest-ufo-sightings.net/2025/01/shapeshifters-and-ancient-aliens-unraveling-humanitys-mysterious-origins.html">latest-ufo-sightings.net</a> — <strong>noise</strong>: mythological clickbait with no clear documentary value</li><li>They Walk Among Us: The Secret Human–Alien Hybrid Program — <a href="https://www.latest-ufo-sightings.net/2025/12/they-walk-among-us-the-secret-human-alien-hybrid-program.html">latest-ufo-sightings.net</a> — <strong>noise</strong>: broad conspiracy narrative with no apparent primary evidence</li><li>World-Changing Confession: Brazilian Doctor Says He Studied and Spoke With a Live Alien — <a href="https://www.latest-ufo-sightings.net/2025/11/36471.html">latest-ufo-sightings.net</a> — <strong>review</strong>: extreme claim with possible name / testimony; requires external verification before ingesting</li></ul>
 <h3 id="ingestion-suggestion">What to document</h3>
@@ -118,7 +129,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p><a href="https://www.latest-ufo-sightings.net/`" target="_blank" rel="noopener">Read the cited source ↗</a></p><p class="dossier-source-path">Obsidian note · <code>resources/latest-ufo-sightings-watch.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://www.latest-ufo-sightings.net/" target="_blank" rel="noopener">Read the cited source ↗</a></p><p class="dossier-source-path">Obsidian note · <code>resources/latest-ufo-sightings-watch.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -190,6 +201,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

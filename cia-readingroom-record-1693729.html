@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CIA Reading Room Record 1693729</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,8 +65,9 @@
       <div class="dossier-kicker">Dossier <a href="topic-cia.html">CIA / Remote Viewing</a></div>
       <h1 id="cia-reading-room-record-1693729">CIA Reading Room Record 1693729</h1>
       <p class="dossier-standfirst">A reference dossier for CIA Reading Room record 1693729. It preserves the record number and access trail while the document’s contents remain unverified in the archive.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>1 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/cia-readingroom-record-1693729.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/cia-readingroom-record-1693729-thumb.jpg">
@@ -68,34 +77,31 @@
   <div class="dossier-toolbar" aria-label="Reading tools">
     <button id="reading-mode-toggle" type="button">Reading mode</button>
     <a href="#dossier-sources">Sources and citations <span aria-hidden="true">↘</span></a>
-    <details class="dossier-tags-menu"><summary>Tags</summary><div class="dossier-tags"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=cia">cia</a> <a href="search.html?q=document">document</a> <a href="search.html?q=reading-room">reading-room</a> <a href="search.html?q=stargate">stargate</a> <a href="search.html?q=unresolved">unresolved</a></div></details>
+    <details class="dossier-tags-menu"><summary>Tags</summary><div class="dossier-tags"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=cia">cia</a> <a href="search.html?q=document">document</a> <a href="search.html?q=reading-room">reading-room</a> <a href="search.html?q=unresolved">unresolved</a></div></details>
   </div>
-  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#actual-status">actual status</a><a href="#what-does-it-contribute-to-the-vault">What does it contribute to the vault?</a><a href="#how-this-note-should-be-read">How this note should be read</a><a href="#next-improvement-criterion">Next improvement criterion</a><a href="#fountain">Source</a><a href="#related">Related</a></nav></details>
+  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#actual-status">What the link returns</a><a href="#what-does-it-contribute-to-the-vault">Why keep the number?</a><a href="#how-this-note-should-be-read">How to cite this entry</a><a href="#next-improvement-criterion">What would identify the document?</a><a href="#fountain">Source</a><a href="#related">Related</a></nav></details>
   <div class="dossier-layout">
     <aside class="dossier-outline">
-      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#actual-status">actual status</a><a href="#what-does-it-contribute-to-the-vault">What does it contribute to the vault?</a><a href="#how-this-note-should-be-read">How this note should be read</a><a href="#next-improvement-criterion">Next improvement criterion</a><a href="#fountain">Source</a><a href="#related">Related</a></nav>
+      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#actual-status">What the link returns</a><a href="#what-does-it-contribute-to-the-vault">Why keep the number?</a><a href="#how-this-note-should-be-read">How to cite this entry</a><a href="#next-improvement-criterion">What would identify the document?</a><a href="#fountain">Source</a><a href="#related">Related</a></nav>
     </aside>
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>This node is still an unresolved CIA record, but it is no longer an empty note: its function within the vault is to preserve a stable identifier of the Reading Room and explicitly mark that it is a source pending actual recovery. In other words, it is a documentary triage node, not a closed content note.</p>
-<h2 id="actual-status">actual status</h2>
-<ul><li>the exact URL is preserved</li><li>from this environment the view <code>print</code> returns redirection / <code>Access Denied</code></li><li>there is still no usable mirror or document text</li><li>For now, it cannot be rigorously stated what specific document is behind the record without inventing content.</li></ul>
-<h2 id="what-does-it-contribute-to-the-vault">What does it contribute to the vault?</h2>
-<ul><li>avoid losing the identifier <code>1693729</code></li><li>leaves traceability for future recovery from another environment or mirror</li><li>allows you to clearly separate <code>we have the record</code> from <code>we have the content</code></li><li>maintains a visible work queue for the CIA/Reading Room package</li></ul>
-<h2 id="how-this-note-should-be-read">How this note should be read</h2>
-<h3 id="what-it-is">What it is</h3>
-<ul><li>a stable reference from the CIA Reading Room archive</li><li>a useful and explicit placeholder</li><li>a sign of pending work within the phased improvement of the vault</li></ul>
-<h3 id="what-is-not">What is not</h3>
-<ul><li>not yet a content note</li><li>It is not evidence about a specific claim</li><li>It should not be used as narrative support until the actual document is recovered</li></ul>
-<h2 id="next-improvement-criterion">Next improvement criterion</h2>
-<p>This note should move to a more mature state only if at least one of these conditions occurs:</p>
-<p>1. mirror of the document appears</p>
-<p>2. direct PDF or additional archival metadata is obtained</p>
-<p>3. you get pasted text / OCR / reliable content capture</p>
-<p>Until then, its best use is to serve as a documentary anchor and reminder of pending ingestion.</p>
+<p>The only confirmed detail in this citation is the number <code>1693729</code> in a CIA Reading Room print link. The document title, author, date and subject remain unknown.</p>
+<h2 id="actual-status">What the link returns</h2>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>Only the print address and its numeric key are documented here. The underlying document remains unidentified.</div><!-- /evidence -->
+<p>During the December 2026 review, the link opened the general Reading Room. The landing page did not identify a specific document.</p>
+<h2 id="what-does-it-contribute-to-the-vault">Why keep the number?</h2>
+<p>Old citations sometimes survive after a catalog changes. Keeping the original address makes it possible to compare a future catalog entry with the reference in the notebook.</p>
+<h2 id="how-this-note-should-be-read">How to cite this entry</h2>
+<h3 id="what-it-is">Known</h3>
+<p>The print address contains a numeric lookup key. Cite the complete address and the date you checked it.</p>
+<h3 id="what-is-not">Unknown</h3>
+<p>The key alone cannot establish a declassification date, a collection or a connection to remote viewing. Nearby dossiers reflect the notebook’s organization.</p>
+<h2 id="next-improvement-criterion">What would identify the document?</h2>
+<p>Look for a catalog capture that displays this number beside a title and document code. Compare that code with the header on a scan before attributing the text.</p>
 <h2 id="fountain">Source</h2>
-<ul><li>CIA Reading Room URL: <a href="https://www.cia.gov/readingroom/print/1693729">CIA document</a></li><li>local reference: <span class="archive-filename">cia-readingroom-print-1693729.txt <small>(not published here)</small></span></li></ul>
+<p><a href="https://www.cia.gov/readingroom/print/1693729">CIA Reading Room · print link 1693729</a>. The destination may show the general catalog.</p>
 <h2 id="related">Related</h2>
 <p><a href="x-files.html">Research map</a> <a href="index.html">Archive home</a> <a href="cia-mars-exploration-1984.html">CIA Mars Exploration 1984</a></p></section>
       <nav class="dossier-neighbors" aria-label="More in this topic"><a rel="prev" href="cia-mars-exploration-1984.html"><small>Previous dossier</small><strong>CIA Mars Exploration 1984</strong></a><a rel="next" href="cia-readingroom-record-273505.html"><small>Next dossier</small><strong>CIA Reading Room Record 273505</strong></a></nav>
@@ -103,7 +109,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p><a href="https://www.cia.gov/readingroom/print/1693729" target="_blank" rel="noopener">Read the cited source ↗</a></p><p class="dossier-source-path">Obsidian note · <code>resources/cia-readingroom-record-1693729.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://www.cia.gov/readingroom/print/1693729">CIA Reading Room · print link 1693729</a></p><p>Document identity unconfirmed.</p><p class="dossier-source-path">Obsidian note · <code>resources/cia-readingroom-record-1693729.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -130,7 +136,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>A reference dossier for CIA Reading Room record 1693729. It preserves the record number and access trail while the document’s contents remain unverified in the archive.</p></div><div><span>Evidence type</span><p>declassified / intelligence-adjacent record</p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Open questions</span><p><a href="#next-improvement-criterion">Next improvement criterion</a></p></div></div>
+      <div class="dossier-matrix-grid"><div><span>Dossier overview</span><p>A reference dossier for CIA Reading Room record 1693729. It preserves the record number and access trail while the document’s contents remain unverified in the archive.</p></div><div><span>Evidence type</span><p>Unidentified catalog reference</p></div><div><span>Source quality</span><p>The original address survives. No document has been matched to it.</p></div><div><span>Open questions</span><p><a href="#next-improvement-criterion">What would identify the document?</a></p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -143,13 +149,13 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Explore connected tags</strong></div>
-      <nav class="tag-tree" aria-label="Explore connected tags"><div class="tag-root"><a href="topic-cia.html">CIA / Remote Viewing</a></div><div class="tag-branches"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=cia">cia</a> <a href="search.html?q=document">document</a> <a href="search.html?q=reading-room">reading-room</a> <a href="search.html?q=stargate">stargate</a> <a href="search.html?q=unresolved">unresolved</a></div></nav>
+      <nav class="tag-tree" aria-label="Explore connected tags"><div class="tag-root"><a href="topic-cia.html">CIA / Remote Viewing</a></div><div class="tag-branches"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=cia">cia</a> <a href="search.html?q=document">document</a> <a href="search.html?q=reading-room">reading-room</a> <a href="search.html?q=unresolved">unresolved</a></div></nav>
     </div>
 
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>10</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>16</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>6</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>314</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>9</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>0</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>4</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>189</b></div></div>
     </div>
 
 
@@ -175,6 +181,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>

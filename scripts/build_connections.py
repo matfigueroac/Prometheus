@@ -18,7 +18,8 @@ class Dossier(HTMLParser):
         self.section_depth = 0
         self.section_id = ""
         self.references = {}
-        self.feed(markup)
+        # Navigation between trail stops is not an editorial citation.
+        self.feed(re.sub(r'<!-- trail stop -->.*?<!-- /trail stop -->', '', markup, flags=re.S))
         self.close()
 
     def handle_starttag(self, tag, attributes):

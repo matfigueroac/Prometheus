@@ -4,8 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Backrooms Kane Pixels Timeline</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9d918bb5d6">
-  <link rel="stylesheet" href="assets/library.css?v=65354ef369">
+  <script>
+    // Apply the saved palette before the first paint.
+    let initialTheme;
+    try { initialTheme = localStorage.getItem('xfiles-theme'); } catch {}
+    document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+      ? initialTheme : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=9142860b13">
+  <link rel="stylesheet" href="assets/library.css?v=75797dcf6f">
+  <link rel="stylesheet" href="assets/evidence.css?v=ae157f43ba">
 </head>
 <body data-view="dossier">
 
@@ -28,11 +36,11 @@
     </div>
   </dialog>
   <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
-      <a href="index.html"><span aria-hidden="true">⌂</span><b>Home</b></a>
-      <a href="index.html#topic-hubs"><span aria-hidden="true">◈</span><b>Topics</b></a>
-      <a href="search.html"><span aria-hidden="true">⌕</span><b>Search</b></a>
-      <a href="latest.html"><span aria-hidden="true">◷</span><b>Latest</b></a>
-      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><span aria-hidden="true">☰</span><b>More</b></button>
+      <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><b>Home</b></a>
+      <a href="index.html#topic-hubs"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>Topics</b></a>
+      <a href="search.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><b>Search</b></a>
+      <a href="latest.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l3 2"/></svg><b>Latest</b></a>
+      <button type="button" id="mobile-menu-toggle" aria-controls="mobile-drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>More</b></button>
   </nav>
   <dialog id="command-palette" class="command-palette" aria-label="Quick links">
     <div class="command-backdrop" data-command-close></div>
@@ -57,8 +65,9 @@
       <div class="dossier-kicker">Dossier <a href="topic-liminal.html">Uncanny / Liminal</a></div>
       <h1 id="backrooms-kane-pixels-timeline">Backrooms Kane Pixels Timeline</h1>
       <p class="dossier-standfirst">A chronology of Kane Pixels’ fictional Backrooms, from Async Research and the Threshold to later incidents. It includes a cast of people and organizations, layered timelines and a short glossary.</p>
-      <div class="note-stats dossier-stats"><span>Updated: Apr 23, 2026</span>
+      <div class="note-stats dossier-stats"><span>Updated: Dec 10, 2026</span>
               <span>7 min read</span></div>
+<!-- evidence --><nav class="evidence-guide" id="evidence-guide" aria-label="Evidence in this dossier" tabindex="-1"><a class="evidence-link" data-evidence="confirmed" href="#evidence-confirmed" aria-label="Confirmed · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</a><a class="evidence-link" data-evidence="fiction" href="#evidence-fiction" aria-label="Fiction · jump to annotated passage"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</a><details><summary>Evidence key</summary><dl><div data-evidence="confirmed"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed</dt><dd>A record or observation supports this specific detail. Other claims need their own evidence.</dd></div><div data-evidence="hypothesis"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12Z M10 10a2 2 0 1 1 3 1.7c-.8.4-1 .8-1 1.3 M12 16h.01"/></svg>Hypothesis</dt><dd>A proposed explanation or interpretation. Look for what could support it or rule it out.</dd></div><div data-evidence="testimony"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18v12H9l-5 4v-4H3Z M7 9h10 M7 13h6"/></svg>Testimony</dt><dd>What someone says they saw, experienced or learned. A recording preserves their words.</dd></div><div data-evidence="fiction"><dt><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction</dt><dd>A character, setting or event within a creative work. Dates may follow the story’s timeline.</dd></div></dl></details></nav><!-- /evidence -->
     </div>
     <figure class="dossier-figure"><a class="inspect-image" href="assets/visuals/dossiers/backrooms-kane-pixels-timeline.jpg" aria-label="Open the full-size cover illustration"><picture>
   <source media="(max-width: 600px)" srcset="assets/visuals/dossiers/backrooms-kane-pixels-timeline-thumb.jpg">
@@ -70,21 +79,24 @@
     <a href="#dossier-sources">Sources and citations <span aria-hidden="true">↘</span></a>
     <details class="dossier-tags-menu"><summary>Tags</summary><div class="dossier-tags"><a href="search.html?q=x-files">x-files</a> <a href="search.html?q=backrooms">backrooms</a> <a href="search.html?q=liminal-spaces">liminal-spaces</a> <a href="search.html?q=kane-pixels">kane-pixels</a> <a href="search.html?q=timeline">timeline</a> <a href="search.html?q=lore">lore</a> <a href="search.html?q=analog-horror">analog-horror</a></div></details>
   </div>
-  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#what-does-it-actually-contain">What does it actually contain?</a><a href="#why-it-matters">Why it matters</a><a href="#main-timeline">Main timeline</a><a href="#layered-summary-chronology">Layered Summary Chronology</a><a href="#key-actors-and-elements">Key actors and elements</a><a href="#minimal-glossary">minimal glossary</a><a href="#critical-reading">Critical reading</a><a href="#value-for-the-wiki">Value for the wiki</a><a href="#main-source">Main source</a><a href="#related">Related</a></nav></details>
+  <details class="dossier-mobile-outline"><summary>On this page</summary><nav aria-label="Sections"><a href="#summary">Summary</a><a href="#what-does-it-actually-contain">What does it actually contain?</a><a href="#why-it-matters">Why it matters</a><a href="#main-timeline">Main timeline</a><a href="#layered-summary-chronology">Layered Summary Chronology</a><a href="#key-actors-and-elements">Key actors and elements</a><a href="#minimal-glossary">minimal glossary</a><a href="#critical-reading">Critical reading</a><a href="#value-for-the-wiki">Value for the wiki</a><a href="#main-source">Episodes and archive notes</a><a href="#related">Related</a></nav></details>
   <div class="dossier-layout">
     <aside class="dossier-outline">
-      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#what-does-it-actually-contain">What does it actually contain?</a><a href="#why-it-matters">Why it matters</a><a href="#main-timeline">Main timeline</a><a href="#layered-summary-chronology">Layered Summary Chronology</a><a href="#key-actors-and-elements">Key actors and elements</a><a href="#minimal-glossary">minimal glossary</a><a href="#critical-reading">Critical reading</a><a href="#value-for-the-wiki">Value for the wiki</a><a href="#main-source">Main source</a><a href="#related">Related</a></nav>
+      <nav aria-label="On this page"><h2>On this page</h2><a href="#summary">Summary</a><a href="#what-does-it-actually-contain">What does it actually contain?</a><a href="#why-it-matters">Why it matters</a><a href="#main-timeline">Main timeline</a><a href="#layered-summary-chronology">Layered Summary Chronology</a><a href="#key-actors-and-elements">Key actors and elements</a><a href="#minimal-glossary">minimal glossary</a><a href="#critical-reading">Critical reading</a><a href="#value-for-the-wiki">Value for the wiki</a><a href="#main-source">Episodes and archive notes</a><a href="#related">Related</a></nav>
     </aside>
     <div class="dossier-main">
       <section class="note-body prose">
 <h2 id="summary">Summary</h2>
-<p>Detailed timeline of the Kane Pixels universe focusing on Async Research, Threshold, and the transition of the Backrooms concept from corporate experiment to spatial, biological, and narrative disaster.</p>
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-confirmed" data-evidence="confirmed" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2 21 6v6c0 5-5 8-9 10-4-2-9-5-9-10V6Z M8 12l3 3 5-6"/></svg>Confirmed<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The upload dates establish which film viewers could see first.</div><!-- /evidence -->
+<p>There are two ways to watch this fictional investigation unfold. In release order, <a href="https://www.youtube.com/watch?v=H4dGpz6cnHo">Kane Pixels · The Backrooms (Found Footage)</a> appeared on 7 January 2022, followed by <a href="https://www.youtube.com/watch?v=4FDotUHfpWk">Kane Pixels · Motion Detected</a> on 11 March. Read the dates in the video descriptions and the order reverses. The first points to 1996 and the second to 1990.</p>
 <h2 id="what-does-it-actually-contain">What does it actually contain?</h2>
 <p>This source is not just a list of episodes. It works as a chronological reconstruction of the main lore:</p>
 <ul><li>when Async starts experimenting with spatial distortion</li><li>How to open permanent access to Backrooms</li><li>What signs show that the phenomenon contaminates the real world</li><li>how bodies, disappearances, entities and containment protocols appear</li><li>How the corporate project mutates from utopian promise to cover-up</li></ul>
 <h2 id="why-it-matters">Why it matters</h2>
 <p>The timeline shows how an internet aesthetic can become a coherent mythology with a documentary tone.</p>
 <h2 id="main-timeline">Main timeline</h2>
+<!-- trail stop --><nav class="trail-stop" aria-label="Evidence trail" data-stop="The Kane Pixels chronology"><a href="x-files.html#trail-backrooms">From room to fictional archive</a><small>Step 2 of 3</small><strong>Which dates belong to the fictional world?</strong><div><a href="backrooms-liminal-spaces-deep-dive.html#original-image-and-real-context">← Previous</a><a href="house-of-leaves-labyrinth-uncanny-architecture.html#narrative-architecture">Next step →</a></div></nav><!-- /trail stop -->
+<!-- evidence --><div class="evidence-note" role="note" id="evidence-fiction" data-evidence="fiction" tabindex="-1"><div class="evidence-caption"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Fiction<a href="#evidence-guide" aria-label="Back to evidence key">↑</a></div>The dates below belong to the story. Async and the Threshold are elements of the series.</div><!-- /evidence -->
 <figure class="field-figure"><a href="assets/visuals/backrooms/02-timeline-async-threshold.png" aria-label="Open full-size illustration: Illustrated timeline of Async and the Threshold in the Backrooms fiction"><img src="assets/visuals/backrooms/02-timeline-async-threshold-preview.jpg" loading="lazy" decoding="async" alt="Illustrated timeline of Async and the Threshold in the Backrooms fiction"></a><figcaption>The fictional Async chronology. The dated entries below explain each event. <a href="assets/visuals/backrooms/02-timeline-async-threshold.png">View full size ↗</a></figcaption></figure>
 <h3 id="1972-project-kv31-overflow">1972—Project KV31 &quot;Overflow&quot;</h3>
 <ul><li>Async Research Institute was already testing spatial distortion in the early 1970s.</li><li>The &quot;Overflow&quot; event suggests a first serious accident associated with a system overload.</li><li>The detail of the greenish glow and the need to stop the experiment establishes an important signal: access to the Backrooms is not born as an accidental discovery, but as a product of a previous and deliberate technical line.</li><li>In narrative terms, this point acts as the &quot;secret prologue&quot; to the entire saga.</li></ul>
@@ -106,8 +118,8 @@
 <ul><li>Peter reappears after months missing, disoriented and medically compromised.</li><li>The chronology leaves open a temporal reading: Backrooms not only displaces bodies in space, it also alters continuity and perception of time.</li><li>In later records, Peter appears again linked to the Backrooms, suggesting escape, recapture, temporal overlap, or deliberately ambiguous narrative montage.</li><li>That ambiguity is important: Kane Pixels uses institutional opacity as part of the mystery, not as a failure of consistency.</li></ul>
 <h3 id="may-1990-reunion-damage-control-and-static-dead-end">May 1990 — Reunion, Damage Control and Static Dead End</h3>
 <ul><li>Async tries to recover equipment and return to deep areas.</li><li>&quot;Reunion&quot; and &quot;Damage Control&quot; show the operational degradation of the project: panic, escape, concealment and fatal consequences.</li><li>Peter&#x27;s case ends up absorbed by the logic of cover-up.</li><li>&quot;Static Dead End&quot; suggests that certain areas of the Async complex itself could be merging with the Backrooms or functioning as secondary nodes.</li><li>The result is decisive: the border between human installation and anomalous space is no longer stable.</li></ul>
-<h3 id="1991-found-footage">1991 — Found Footage</h3>
-<ul><li>The 1991 incident expands the problem outside of Async.</li><li>A civilian accidentally falls into the Backrooms while recording an amateur movie.</li><li>This proves that the phenomenon no longer visibly depends on the company to capture victims.</li><li>The footage shows yellow hallways, warning messages, being chased by the entity, and the camera dropping back to reality.</li><li>In cultural terms, this episode is the piece that universalizes the myth: it transforms an internal corporate lore into a nightmare accessible to anyone.</li></ul>
+<h3 id="1991-found-footage">Found Footage · the disputed date</h3>
+<ul><li>The notebook dates the incident to 1991. The creator’s description reads “September 23, 1996”. The role of that date in the story remains open.</li><li>A civilian accidentally falls into the Backrooms while recording an amateur movie.</li><li>The scene suggests that someone can enter the space without using Async’s equipment.</li><li>The footage shows yellow hallways, warning messages, being chased by the entity, and the camera dropping back to reality.</li><li>In cultural terms, this episode is the piece that universalizes the myth: it transforms an internal corporate lore into a nightmare accessible to anyone.</li></ul>
 <h3 id="1995-and-beyond-persistence-of-the-phenomenon">1995 and beyond — persistence of the phenomenon</h3>
 <ul><li>Later incidents, such as <em>Found Footage #2</em>, show that the Backrooms logic is still open.</li><li>The series suggests continuity of risk, leakage of technical knowledge and persistent contamination between worlds.</li></ul>
 <h2 id="layered-summary-chronology">Layered Summary Chronology</h2>
@@ -145,8 +157,8 @@
 <p>3. commentary on bureaucracy, technological promise and institutional cover-up</p>
 <h2 id="value-for-the-wiki">Value for the wiki</h2>
 <ul><li>serves as the backbone of the Backrooms subarea</li><li>connects liminality, found footage, analog horror, corporate conspiracy and spatial anomaly</li><li>allows linking to future notes on entities, levels, VHS aesthetics, internet horror and pseudo-documentary worldbuilding</li></ul>
-<h2 id="main-source">Main source</h2>
-<ul><li>PDF: <span class="archive-filename">backrooms-kane-pixels-timeline.pdf <small>(not published here)</small></span></li></ul>
+<h2 id="main-source">Episodes and archive notes</h2>
+<ul><li><a href="https://www.youtube.com/watch?v=H4dGpz6cnHo">Kane Pixels · The Backrooms (Found Footage)</a></li><li><a href="https://www.youtube.com/watch?v=4FDotUHfpWk">Kane Pixels · Motion Detected</a></li><li>Notebook PDF: <span class="archive-filename">backrooms-kane-pixels-timeline.pdf <small>(not published here)</small></span></li></ul>
 <h2 id="related">Related</h2>
 <p><a href="x-files.html">Research map</a> <a href="backrooms-liminal-spaces-deep-dive.html">Backrooms and Liminal Spaces Deep Dive</a> <a href="backrooms-kane-pixels-sun-alchemy.html">Backrooms Kane Pixels Sun and Alchemy Motif</a> <a href="uncanny-liminal-research-map.html">Uncanny / Liminal Research Map</a> <a href="stargate-documentary-trilogy-index.html">Stargate documentary trilogy index</a></p></section>
       <nav class="dossier-neighbors" aria-label="More in this topic"><a rel="prev" href="backrooms-kane-pixels-sun-alchemy.html"><small>Previous dossier</small><strong>Backrooms Kane Pixels Sun and Alchemy Motif</strong></a><a rel="next" href="backrooms-liminal-spaces-deep-dive.html"><small>Next dossier</small><strong>Backrooms and Liminal Spaces Deep Dive</strong></a></nav>
@@ -154,7 +166,7 @@
     <aside class="dossier-context" aria-label="Dossier references">
       <details id="dossier-sources" class="dossier-sources">
       <summary>Sources and citations</summary>
-      <div class="dossier-source-content"><p>This entry cites the archive notebook. Follow the linked dossiers for further context.</p><p class="dossier-source-path">Obsidian note · <code>resources/backrooms-kane-pixels-timeline.md</code></p></div>
+      <div class="dossier-source-content"><p><a href="https://www.youtube.com/watch?v=H4dGpz6cnHo">Kane Pixels · The Backrooms (Found Footage)</a></p><p><a href="https://www.youtube.com/watch?v=4FDotUHfpWk">Kane Pixels · Motion Detected</a></p><p class="dossier-source-path">Obsidian note · <code>resources/backrooms-kane-pixels-timeline.md</code></p></div>
     </details>
       <section class="dossier-related" aria-labelledby="dossier-related-title">
         <h2 id="dossier-related-title">Related dossiers</h2>
@@ -181,7 +193,7 @@
 
     <div class="dossier-matrix" id="dossier-method">
       <div class="diagram-head"><strong>Dossier method</strong><span>claim · evidence · uncertainty</span></div>
-      <div class="dossier-matrix-grid"><div><span>From the notebook</span><p>A chronology of Kane Pixels’ fictional Backrooms, from Async Research and the Threshold to later incidents. It includes a cast of people and organizations, layered timelines and a short glossary.</p></div><div><span>Evidence type</span><p>media / internet-culture analysis</p></div><div><span>Source quality</span><p>Check source context, citations and internal links before treating claims as established.</p></div><div><span>Why it matters</span><p>The timeline shows how an internet aesthetic can become a coherent mythology with a documentary tone.</p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
+      <div class="dossier-matrix-grid"><div><span>From the notebook</span><p>A chronology of Kane Pixels’ fictional Backrooms, from Async Research and the Threshold to later incidents. It includes a cast of people and organizations, layered timelines and a short glossary.</p></div><div><span>Evidence type</span><p>media / internet-culture analysis</p></div><div><span>Source quality</span><p>The creator’s uploads establish release order. The fictional chronology is a reconstruction, and some dates are ambiguous.</p></div><div><span>Why it matters</span><p>The timeline shows how an internet aesthetic can become a coherent mythology with a documentary tone.</p></div><div><span>Open questions</span><p>Use related paths and source links to identify what still needs verification.</p></div></div>
       <a class="method-link" href="x-files-dossier-method.html">Open editorial method →</a>
     </div>
 
@@ -200,7 +212,7 @@
 
     <div class="diagram-card">
       <div class="diagram-head"><strong>Note density</strong><span>Article structure</span></div>
-      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>36</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>93</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>7</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>1611</b></div></div>
+      <div class="metric-rows"><div class="metric-row"><span>sections</span><div class="metric-bar"><i style="width:10%; background:#67e8f9"></i></div><b>35</b></div><div class="metric-row"><span>bullets</span><div class="metric-bar"><i style="width:10%; background:#a78bfa"></i></div><b>95</b></div><div class="metric-row"><span>links</span><div class="metric-bar"><i style="width:10%; background:#fb923c"></i></div><b>14</b></div><div class="metric-row"><span>words</span><div class="metric-bar"><i style="width:100%; background:#34d399"></i></div><b>1696</b></div></div>
     </div>
 
 
@@ -226,6 +238,6 @@
 </footer>
 </main>
 
-<script src="assets/app.js?v=9fbc4ec794" defer></script>
+<script src="assets/app.js?v=ce9afe92c8" defer></script>
 </body>
 </html>
